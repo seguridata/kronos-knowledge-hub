@@ -18,6 +18,14 @@ export interface ISpaceSettings {
   comments?: ISpaceCommentsSettings;
 }
 
+export type SpaceAccessMode = "workspace" | "restricted";
+
+export interface ISetSpaceAccess {
+  spaceId: string;
+  mode: SpaceAccessMode;
+  role?: string;
+}
+
 export interface ISpace {
   id: string;
   name: string;
@@ -32,6 +40,9 @@ export interface ISpace {
   memberCount?: number;
   spaceId?: string;
   membership?: IMembership;
+  accessMode?: SpaceAccessMode;
+  workspaceRole?: SpaceRole;
+  // solo al crear
   settings?: ISpaceSettings;
   // for updates
   disablePublicSharing?: boolean;

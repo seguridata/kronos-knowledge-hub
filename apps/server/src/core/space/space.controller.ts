@@ -34,6 +34,7 @@ import {
 } from '../casl/interfaces/workspace-ability.type';
 import WorkspaceAbilityFactory from '../casl/abilities/workspace-ability.factory';
 import { CreateSpaceDto } from './dto/create-space.dto';
+import { SetSpaceAccessDto } from './dto/set-space-access.dto';
 
 @UseGuards(JwtAuthGuard)
 @Controller('spaces')
@@ -124,7 +125,12 @@ export class SpaceController {
       permissions: ability.rules,
     };
 
-    return { ...space, membership };
+    const access = await this.spaceMemberService.getAccessMode(
+      space.id,
+      workspace.id,
+    );
+
+    return { ...space, membership, ...access };
   }
 
   @HttpCode(HttpStatus.OK)
@@ -200,6 +206,20 @@ export class SpaceController {
       workspace.id,
       pagination,
     );
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('access')
+  async setSpaceAccess(
+    @Body() dto: SetSpaceAccessDto,
+    @AuthUser() user: User,
+    @AuthWorkspace() workspace: Workspace,
+  ) {
+    const ability = await this.spaceAbility.createForUser(user, dto.spaceId);
+    if (ability.cannot(SpaceCaslAction.Manage, SpaceCaslSubject.Member)) {
+      throw new ForbiddenException();
+    }
+    return this.spaceMemberService.setSpaceAccess(dto, workspace.id);
   }
 
   @HttpCode(HttpStatus.OK)

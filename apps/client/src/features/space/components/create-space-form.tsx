@@ -1,4 +1,13 @@
-import { Group, Box, Button, TextInput, Stack, Textarea, Text } from "@mantine/core";
+import {
+  Group,
+  Box,
+  Button,
+  TextInput,
+  Stack,
+  Textarea,
+  Text,
+  Select,
+} from "@mantine/core";
 import React, { useEffect } from "react";
 import { useForm } from "@mantine/form";
 import { zod4Resolver } from "mantine-form-zod-resolver";
@@ -21,6 +30,7 @@ const formSchema = z.object({
       "Space slug must start with a letter or number and may contain hyphens and underscores",
     ),
   description: z.string().max(500),
+  accessMode: z.enum(["workspace", "restricted"]),
 });
 type FormValues = z.infer<typeof formSchema>;
 
@@ -36,6 +46,7 @@ export function CreateSpaceForm() {
       name: "",
       slug: "",
       description: "",
+      accessMode: "restricted",
     },
   });
 
@@ -58,11 +69,13 @@ export function CreateSpaceForm() {
     name?: string;
     slug?: string;
     description?: string;
+    accessMode?: "workspace" | "restricted";
   }) => {
     const spaceData = {
       name: data.name,
       slug: data.slug,
       description: data.description,
+      accessMode: data.accessMode,
     };
 
     const createdSpace = await createSpaceMutation.mutateAsync(spaceData);
@@ -120,6 +133,18 @@ export function CreateSpaceForm() {
               maxRows={8}
               errorProps={{ role: "alert" }}
               {...form.getInputProps("description")}
+            />
+
+            <Select
+              id="accessMode"
+              label={t("Who can access this space")}
+              variant="filled"
+              allowDeselect={false}
+              data={[
+                { value: "restricted", label: t("Only added groups and users") },
+                { value: "workspace", label: t("Everyone in the workspace") },
+              ]}
+              {...form.getInputProps("accessMode")}
             />
           </Stack>
 

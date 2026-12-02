@@ -1353,5 +1353,12 @@
   "Share created": "Share created",
   "Share deleted": "Share deleted",
   "Group created": "Group created",
-  "Group deleted": "Group deleted"
+  "Group deleted": "Group deleted",
+  "Space access updated": "Space access updated",
+  "Who can access this space": "Who can access this space",
+  "Everyone in the workspace": "Everyone in the workspace",
+  "Only added groups and users": "Only added groups and users",
+  "Permission for everyone": "Permission for everyone",
+  "Any workspace member can access this space. Pages can still be restricted individually.": "Any workspace member can access this space. Pages can still be restricted individually.",
+  "Only the groups and users listed below can see this space, even workspace admins. Add them with the button, or leave only the admin for a fully private space.": "Only the groups and users listed below can see this space, even workspace admins. Add them with the button, or leave only the admin for a fully private space."
 }

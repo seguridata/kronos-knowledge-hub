@@ -12,6 +12,8 @@ import { AddSpaceMembersDto } from '../dto/add-space-members.dto';
 import { InjectKysely } from 'nestjs-kysely';
 import { Space, SpaceMember, User } from '@docmost/db/types/entity.types';
 import { SpaceRepo } from '@docmost/db/repos/space/space.repo';
+import { GroupRepo } from '@docmost/db/repos/group/group.repo';
+import { SetSpaceAccessDto } from '../dto/set-space-access.dto';
 import { RemoveSpaceMemberDto } from '../dto/remove-space-member.dto';
 import { UpdateSpaceMemberRoleDto } from '../dto/update-space-member-role.dto';
 import { SpaceRole } from '../../../common/helpers/types/permission';
@@ -33,6 +35,7 @@ export class SpaceMemberService {
     private spaceRepo: SpaceRepo,
     private watcherRepo: WatcherRepo,
     private favoriteRepo: FavoriteRepo,
+    private groupRepo: GroupRepo,
     @InjectKysely() private readonly db: KyselyDB,
     @Inject(AUDIT_SERVICE) private readonly auditService: IAuditService,
   ) {}
@@ -366,6 +369,119 @@ export class SpaceMemberService {
         memberType: spaceMember.userId ? 'user' : 'group',
       },
     });
+  }
+
+  /**
+   * Modo de acceso del espacio, derivado de sus miembros: si el grupo por
+   * defecto (todo el workspace) es miembro, el espacio es "workspace";
+   * si no, es "restricted" (solo quien esté añadido).
+   */
+  async getAccessMode(
+    spaceId: string,
+    workspaceId: string,
+  ): Promise<{ accessMode: 'workspace' | 'restricted'; workspaceRole?: string }> {
+    const defaultGroup = await this.groupRepo.getDefaultGroup(
+      workspaceId,
+      undefined,
+    );
+    if (!defaultGroup) return { accessMode: 'restricted' };
+
+    const member = await this.spaceMemberRepo.getSpaceMemberByTypeId(spaceId, {
+      groupId: defaultGroup.id,
+    });
+    return member
+      ? { accessMode: 'workspace', workspaceRole: member.role }
+      : { accessMode: 'restricted' };
+  }
+
+  async setSpaceAccess(
+    dto: SetSpaceAccessDto,
+    workspaceId: string,
+    trx?: KyselyTransaction,
+  ): Promise<{ accessMode: 'workspace' | 'restricted'; workspaceRole?: string }> {
+    const space = await this.spaceRepo.findById(dto.spaceId, workspaceId);
+    if (!space) {
+      throw new NotFoundException('Space not found');
+    }
+    if (space.isPersonal) {
+      throw new BadRequestException('Personal spaces are always private');
+    }
+
+    const defaultGroup = await this.groupRepo.getDefaultGroup(
+      workspaceId,
+      trx,
+    );
+    if (!defaultGroup) {
+      throw new NotFoundException('Default workspace group not found');
+    }
+
+    const existing = await this.spaceMemberRepo.getSpaceMemberByTypeId(
+      dto.spaceId,
+      { groupId: defaultGroup.id },
+    );
+
+    if (dto.mode === 'workspace') {
+      const role = dto.role ?? SpaceRole.READER;
+      if (role === SpaceRole.ADMIN) {
+        throw new BadRequestException(
+          'Workspace-wide access cannot grant the admin role',
+        );
+      }
+      if (!existing) {
+        await this.addGroupToSpace(
+          defaultGroup.id,
+          dto.spaceId,
+          role,
+          workspaceId,
+          trx,
+        );
+      } else if (existing.role !== role) {
+        await this.spaceMemberRepo.updateSpaceMember(
+          { role },
+          existing.id,
+          dto.spaceId,
+        );
+      }
+    } else if (existing) {
+      // Quitar al grupo por defecto: nadie más que los miembros explícitos.
+      const affectedUserIds = await this.groupUserRepo.getUserIdsByGroupId(
+        defaultGroup.id,
+      );
+      await executeTx(
+        this.db,
+        async (trx) => {
+          await this.spaceMemberRepo.removeSpaceMemberById(
+            existing.id,
+            dto.spaceId,
+            { trx },
+          );
+          await this.watcherRepo.deleteByUsersWithoutSpaceAccess(
+            affectedUserIds,
+            dto.spaceId,
+            { trx },
+          );
+          await this.favoriteRepo.deleteByUsersWithoutSpaceAccess(
+            affectedUserIds,
+            dto.spaceId,
+            { trx },
+          );
+        },
+        trx,
+      );
+    }
+
+    this.auditService.log({
+      event: AuditEvent.SPACE_UPDATED,
+      resourceType: AuditResource.SPACE,
+      resourceId: dto.spaceId,
+      spaceId: dto.spaceId,
+      changes: {
+        before: { accessMode: existing ? 'workspace' : 'restricted' },
+        after: { accessMode: dto.mode },
+      },
+    });
+
+    return this.getAccessMode(dto.spaceId, workspaceId);
   }
 
   async validateLastAdmin(spaceId: string): Promise<void> {

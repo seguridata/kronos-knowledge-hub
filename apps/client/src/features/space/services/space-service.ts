@@ -4,6 +4,7 @@ import {
   IChangeSpaceMemberRole,
   IExportSpaceParams,
   IRemoveSpaceMember,
+  ISetSpaceAccess,
   ISpace,
   ISpaceMember,
 } from "@/features/space/types/space.types";
@@ -77,4 +78,11 @@ export async function exportSpace(data: IExportSpaceParams): Promise<void> {
   }
 
   saveAs(req.data, decodedFileName);
+}
+
+export async function setSpaceAccess(
+  data: ISetSpaceAccess,
+): Promise<Pick<ISpace, "accessMode" | "workspaceRole">> {
+  const req = await api.post("/spaces/access", data);
+  return req.data;
 }

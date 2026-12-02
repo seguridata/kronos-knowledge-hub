@@ -88,6 +88,19 @@ export class SpaceService {
       },
     });
 
+    // Por defecto el espacio es privado (solo su creador); opcionalmente
+    // se abre a todo el workspace desde la creación.
+    if (createSpaceDto.accessMode === 'workspace' && !space.isPersonal) {
+      await this.spaceMemberService.setSpaceAccess(
+        {
+          spaceId: space.id,
+          mode: 'workspace',
+          role: SpaceRole.READER,
+        },
+        workspaceId,
+      );
+    }
+
     return { ...space, memberCount: 1 };
   }
 

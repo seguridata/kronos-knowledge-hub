@@ -1,4 +1,5 @@
 import {
+  IsIn,
   IsOptional,
   IsString,
   Matches,
@@ -25,4 +26,9 @@ export class CreateSpaceDto {
       'Space slug must start with a letter or number and may contain hyphens and underscores',
   })
   slug: string;
+
+  /** Por defecto el espacio es privado: solo su creador. */
+  @IsOptional()
+  @IsIn(['workspace', 'restricted'])
+  accessMode?: 'workspace' | 'restricted';
 }

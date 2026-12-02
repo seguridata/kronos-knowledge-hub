@@ -10,6 +10,7 @@ import {
   IAddSpaceMember,
   IChangeSpaceMemberRole,
   IRemoveSpaceMember,
+  ISetSpaceAccess,
   ISpace,
 } from "@/features/space/types/space.types";
 import {
@@ -18,6 +19,7 @@ import {
   getSpaceById,
   getSpaceMembers,
   getSpaces,
+  setSpaceAccess,
   removeSpaceMember,
   createSpace,
   updateSpace,
@@ -257,6 +259,27 @@ export function useChangeSpaceMemberRoleMutation() {
       queryClient.refetchQueries({
         queryKey: ["spaceMembers", variables.spaceId],
       });
+    },
+    onError: (error) => {
+      const errorMessage = error["response"]?.data?.message;
+      notifications.show({ message: errorMessage, color: "red" });
+    },
+  });
+}
+
+export function useSetSpaceAccessMutation() {
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+
+  return useMutation<unknown, Error, ISetSpaceAccess>({
+    mutationFn: (data) => setSpaceAccess(data),
+    onSuccess: (_data, variables) => {
+      notifications.show({ message: t("Space access updated") });
+      queryClient.invalidateQueries({ queryKey: ["space"] });
+      queryClient.invalidateQueries({
+        queryKey: ["spaceMembers", variables.spaceId],
+      });
+      queryClient.invalidateQueries({ queryKey: ["spaces"] });
     },
     onError: (error) => {
       const errorMessage = error["response"]?.data?.message;

@@ -1378,5 +1378,12 @@
   "Search for pages about ": "Busca páginas sobre ",
   "Create a new page titled ": "Crea una página titulada ",
   "Summarize the page @": "Resume la página @",
-  "Update the page @": "Actualiza la página @"
+  "Update the page @": "Actualiza la página @",
+  "Space access updated": "Acceso del espacio actualizado",
+  "Who can access this space": "Quién puede acceder a este espacio",
+  "Everyone in the workspace": "Todo el workspace",
+  "Only added groups and users": "Solo grupos y usuarios añadidos",
+  "Permission for everyone": "Permiso para todos",
+  "Any workspace member can access this space. Pages can still be restricted individually.": "Cualquier miembro del workspace puede acceder a este espacio. Las páginas se pueden restringir individualmente.",
+  "Only the groups and users listed below can see this space, even workspace admins. Add them with the button, or leave only the admin for a fully private space.": "Solo los grupos y usuarios de la lista pueden ver este espacio, ni siquiera los admins del workspace. Añádelos con el botón, o deja solo al administrador para un espacio totalmente privado."
 }
