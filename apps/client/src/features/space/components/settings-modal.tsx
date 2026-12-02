@@ -1,4 +1,4 @@
-import { Modal, Tabs, rem, Group, ScrollArea, Text } from "@mantine/core";
+import { Modal, Tabs, Group, ScrollArea, Text } from "@mantine/core";
 import SpaceMembersList from "@/features/space/components/space-members.tsx";
 import AddSpaceMembersModal from "@/features/space/components/add-space-members-modal.tsx";
 import React from "react";
@@ -37,9 +37,8 @@ export default function SpaceSettingsModal({
         padding="xl"
         yOffset="10vh"
         xOffset={0}
-        mah={400}
       >
-        <Modal.Overlay blur={12} backgroundOpacity={0.5} color="#050505" />
+        <Modal.Overlay />
         <Modal.Content className="app-glass">
           <Modal.Header py={0}>
             <Modal.Title>
@@ -50,7 +49,7 @@ export default function SpaceSettingsModal({
             <Modal.CloseButton aria-label={t("Close")} />
           </Modal.Header>
           <Modal.Body>
-            <div style={{ height: rem(600) }}>
+            <div>
               <Tabs color="dark" defaultValue="members">
                 <Tabs.List>
                   <Tabs.Tab fw={500} value="general">
@@ -62,7 +61,11 @@ export default function SpaceSettingsModal({
                 </Tabs.List>
 
                 <Tabs.Panel value="general">
-                  <ScrollArea h={580} scrollbarSize={5} pr={8}>
+                  <ScrollArea
+                    h="min(580px, calc(100dvh - 20vh - 160px))"
+                    scrollbarSize={5}
+                    pr={8}
+                  >
                     <div style={{ paddingBottom: "100px" }}>
                       <SpaceDetails
                         spaceId={space?.id}

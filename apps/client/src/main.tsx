@@ -10,6 +10,7 @@ import "@/styles/a11y-overrides.css";
 import "@/styles/motion.css";
 import "@/styles/wallpaper.css";
 import "@/styles/theme-transition.css";
+import "@/lib/theme-transition.ts";
 import "@/styles/skeleton.css";
 import "@/styles/workspace-design.css";
 

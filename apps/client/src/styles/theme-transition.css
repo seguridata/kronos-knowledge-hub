@@ -8,25 +8,29 @@
  * inputs, textareas, contenteditable regions, and the editor content area
  * so typing and the caret never feel like they're transitioning, and
  * excludes `*` so scroll-driven repaints aren't forced to animate.
+ *
+ * Only active while the `app-theme-switching` class is on <html> (added for
+ * a moment by lib/theme-transition.ts when the scheme attribute changes), so
+ * route changes and hovers never cross-fade surface backgrounds.
  * 200ms ease matches the short, restrained timing used elsewhere in
  * motion.css (100-200ms, never above 300ms).
  */
 
-html,
-body,
-#root,
-.mantine-AppShell-root,
-.mantine-AppShell-header,
-.mantine-AppShell-navbar,
-.mantine-AppShell-aside,
-.mantine-AppShell-footer,
-.mantine-AppShell-main,
-.mantine-Paper-root,
-.mantine-Card-root,
-.mantine-Modal-content,
-.mantine-Drawer-content,
-.mantine-Menu-dropdown,
-.mantine-Popover-dropdown {
+html.app-theme-switching,
+html.app-theme-switching body,
+html.app-theme-switching #root,
+html.app-theme-switching .mantine-AppShell-root,
+html.app-theme-switching .mantine-AppShell-header,
+html.app-theme-switching .mantine-AppShell-navbar,
+html.app-theme-switching .mantine-AppShell-aside,
+html.app-theme-switching .mantine-AppShell-footer,
+html.app-theme-switching .mantine-AppShell-main,
+html.app-theme-switching .mantine-Paper-root,
+html.app-theme-switching .mantine-Card-root,
+html.app-theme-switching .mantine-Modal-content,
+html.app-theme-switching .mantine-Drawer-content,
+html.app-theme-switching .mantine-Menu-dropdown,
+html.app-theme-switching .mantine-Popover-dropdown {
   transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 

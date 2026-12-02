@@ -98,10 +98,22 @@ export default function GlobalAppShell({
     setMobileOpened(false);
   }, [location.pathname, isMobile, setMobileOpened]);
 
+  // Route changes swap the sidebar (different widths) and open/close the
+  // aside. Animating those widths reflows the main content on every frame,
+  // which reads as repeated flicker. Skip the shell transition on the render
+  // where the layout kind changes; user-driven toggles still animate.
+  const layoutKind = `${isSpaceRoute ? "space" : isSettingsRoute ? "settings" : isAiRoute ? "ai" : "global"}:${isPageRoute}`;
+  const prevLayoutKind = useRef(layoutKind);
+  const layoutChanged = prevLayoutKind.current !== layoutKind;
+  useEffect(() => {
+    prevLayoutKind.current = layoutKind;
+  });
+
   return (
     <>
       <SkipToMain />
       <AppShell
+        transitionDuration={layoutChanged || isResizing ? 0 : 200}
         header={{ height: 64 }}
         navbar={{
           width: isSpaceRoute ? sidebarWidth : 256,

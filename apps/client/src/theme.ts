@@ -17,12 +17,14 @@ import {
 } from "@mantine/core";
 
 // Shared enter/exit motion for overlay-style components (modal, drawer,
-// menu, popover): a quick, subtle scale+fade rather than Mantine's default
+// menu, popover): a quick, plain fade (no scale: scaling a surface while the
+// route changes underneath it re-rasterizes its text and makes it look
+// distorted) rather than Mantine's default
 // per-component transitions, so every "floating" surface in the app feels
 // like it belongs to the same motion language. Respects prefers-reduced-motion
 // automatically — Mantine's transition engine no-ops when that's set.
 const overlayTransitionProps = {
-  transition: "pop",
+  transition: "fade",
   duration: 180,
   timingFunction: "cubic-bezier(0.215, 0.61, 0.355, 1)",
 } as const;
