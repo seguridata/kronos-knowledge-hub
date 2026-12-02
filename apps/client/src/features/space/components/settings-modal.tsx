@@ -41,7 +41,7 @@ export default function SpaceSettingsModal({
         mah={400}
       >
         <Modal.Overlay blur={12} backgroundOpacity={0.5} color="#050505" />
-        <Modal.Content className="app-glass">
+        <Modal.Content>
           <Modal.Header py={0}>
             <Modal.Title>
               <Text fw={500} lineClamp={1}>

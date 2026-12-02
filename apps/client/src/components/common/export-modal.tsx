@@ -90,7 +90,7 @@ export default function ExportModal({
       onClick={(e) => e.stopPropagation()}
     >
       <Modal.Overlay />
-      <Modal.Content className="app-glass">
+      <Modal.Content>
         <Modal.Header py={0}>
           <Modal.Title fw={500}>{t(`Export ${type}`)}</Modal.Title>
           <Modal.CloseButton aria-label={t("Close")} />

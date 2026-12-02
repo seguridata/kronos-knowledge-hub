@@ -186,6 +186,21 @@ export const theme = createTheme({
     DrawerOverlay: Drawer.Overlay.extend({
       defaultProps: overlayScrimProps,
     }),
+    // <Modal.Root> / <Drawer.Root> read their own theme key, so the shared
+    // motion and scroll-lock defaults have to be set here too, not only on
+    // Modal/Drawer (which compose the Root and also pick these up).
+    ModalRoot: {
+      defaultProps: {
+        transitionProps: overlayTransitionProps,
+        removeScrollProps: keepScrollbarProps,
+      },
+    },
+    DrawerRoot: {
+      defaultProps: {
+        transitionProps: overlayTransitionProps,
+        removeScrollProps: keepScrollbarProps,
+      },
+    },
     Modal: Modal.extend({
       defaultProps: {
         transitionProps: overlayTransitionProps,
