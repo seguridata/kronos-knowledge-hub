@@ -136,7 +136,7 @@ export default function SpaceMembersList({
   return (
     <>
       <SearchInput onSearch={handleSearch} />
-      <ScrollArea h={450} viewportRef={viewportRef}>
+      <ScrollArea.Autosize mah={450} viewportRef={viewportRef}>
         <Table.ScrollContainer minWidth={500}>
           <Table highlightOnHover verticalSpacing={8}>
             <Table.Thead>
@@ -161,7 +161,13 @@ export default function SpaceMembersList({
 
                       {member.type === "group" && <IconGroupCircle />}
 
-                      <div style={{ minWidth: 0, overflow: "hidden", maxWidth: 260 }}>
+                      <div
+                        style={{
+                          minWidth: 0,
+                          overflow: "hidden",
+                          maxWidth: 260,
+                        }}
+                      >
                         <AutoTooltipText fz="sm" fw={500}>
                           {member?.name}
                         </AutoTooltipText>
@@ -177,9 +183,7 @@ export default function SpaceMembersList({
 
                   <Table.Td>
                     {readOnly ? (
-                      <Text fz="sm">
-                        {t(getSpaceRoleLabel(member.role))}
-                      </Text>
+                      <Text fz="sm">{t(getSpaceRoleLabel(member.role))}</Text>
                     ) : (
                       <RoleSelectMenu
                         roles={spaceRoleData}
@@ -243,7 +247,7 @@ export default function SpaceMembersList({
             <Loader size="xs" />
           </Center>
         )}
-      </ScrollArea>
+      </ScrollArea.Autosize>
     </>
   );
 }

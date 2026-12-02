@@ -43,6 +43,12 @@ const glassSurfaceStyle = {
   boxShadow: "0 20px 60px rgb(0 0 0 / 18%)",
 } as const;
 
+// Modals/drawers still block page scrolling, but keep the page scrollbar in
+// place instead of hiding it. Hiding it changes the viewport width, and the
+// fixed AppShell header (search, bell, user menu) jumps sideways every time a
+// popup opens or closes.
+const keepScrollbarProps = { removeScrollBar: false } as const;
+
 const overlayScrimProps = {
   backgroundOpacity: 0.5,
   blur: 3,
@@ -184,6 +190,7 @@ export const theme = createTheme({
       defaultProps: {
         transitionProps: overlayTransitionProps,
         overlayProps: overlayScrimProps,
+        removeScrollProps: keepScrollbarProps,
       },
       classNames: { content: "app-glass" },
       styles: {
@@ -195,6 +202,7 @@ export const theme = createTheme({
       defaultProps: {
         transitionProps: overlayTransitionProps,
         overlayProps: overlayScrimProps,
+        removeScrollProps: keepScrollbarProps,
       },
       classNames: { content: "app-glass" },
       styles: {

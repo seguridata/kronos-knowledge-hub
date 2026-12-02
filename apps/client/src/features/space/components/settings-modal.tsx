@@ -1,4 +1,4 @@
-import { Modal, Tabs, Group, ScrollArea, Text } from "@mantine/core";
+import { Modal, Tabs, rem, Group, ScrollArea, Text } from "@mantine/core";
 import { SpaceAccessControl } from "@/features/space/components/space-access-control.tsx";
 import SpaceMembersList from "@/features/space/components/space-members.tsx";
 import AddSpaceMembersModal from "@/features/space/components/add-space-members-modal.tsx";
@@ -38,8 +38,9 @@ export default function SpaceSettingsModal({
         padding="xl"
         yOffset="10vh"
         xOffset={0}
+        mah={400}
       >
-        <Modal.Overlay />
+        <Modal.Overlay blur={12} backgroundOpacity={0.5} color="#050505" />
         <Modal.Content className="app-glass">
           <Modal.Header py={0}>
             <Modal.Title>
@@ -50,7 +51,7 @@ export default function SpaceSettingsModal({
             <Modal.CloseButton aria-label={t("Close")} />
           </Modal.Header>
           <Modal.Body>
-            <div>
+            <div style={{ height: rem(600) }}>
               <Tabs color="dark" defaultValue="members">
                 <Tabs.List>
                   <Tabs.Tab fw={500} value="general">
@@ -62,11 +63,7 @@ export default function SpaceSettingsModal({
                 </Tabs.List>
 
                 <Tabs.Panel value="general">
-                  <ScrollArea
-                    h="min(580px, calc(100dvh - 20vh - 160px))"
-                    scrollbarSize={5}
-                    pr={8}
-                  >
+                  <ScrollArea h={580} scrollbarSize={5} pr={8}>
                     <div style={{ paddingBottom: "100px" }}>
                       <SpaceDetails
                         spaceId={space?.id}
@@ -80,27 +77,29 @@ export default function SpaceSettingsModal({
                 </Tabs.Panel>
 
                 <Tabs.Panel value="members">
-                  <SpaceAccessControl
-                    spaceId={space?.id}
-                    readOnly={spaceAbility.cannot(
-                      SpaceCaslAction.Manage,
-                      SpaceCaslSubject.Member,
-                    )}
-                  />
-                  <Group my="md" justify="flex-end">
-                    {spaceAbility.can(
-                      SpaceCaslAction.Manage,
-                      SpaceCaslSubject.Member,
-                    ) && <AddSpaceMembersModal spaceId={space?.id} />}
-                  </Group>
+                  <ScrollArea h={580} scrollbarSize={5} pr={8}>
+                    <SpaceAccessControl
+                      spaceId={space?.id}
+                      readOnly={spaceAbility.cannot(
+                        SpaceCaslAction.Manage,
+                        SpaceCaslSubject.Member,
+                      )}
+                    />
+                    <Group my="md" justify="flex-end">
+                      {spaceAbility.can(
+                        SpaceCaslAction.Manage,
+                        SpaceCaslSubject.Member,
+                      ) && <AddSpaceMembersModal spaceId={space?.id} />}
+                    </Group>
 
-                  <SpaceMembersList
-                    spaceId={space?.id}
-                    readOnly={spaceAbility.cannot(
-                      SpaceCaslAction.Manage,
-                      SpaceCaslSubject.Member,
-                    )}
-                  />
+                    <SpaceMembersList
+                      spaceId={space?.id}
+                      readOnly={spaceAbility.cannot(
+                        SpaceCaslAction.Manage,
+                        SpaceCaslSubject.Member,
+                      )}
+                    />
+                  </ScrollArea>
                 </Tabs.Panel>
               </Tabs>
             </div>

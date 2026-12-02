@@ -28,6 +28,12 @@ body,
 #root {
   background: var(--app-canvas);
 }
+/* Always reserve the scrollbar's space so pages with and without a
+   scrollbar (e.g. a space overview vs. settings) have the same width and the
+   centered layout and header don't jump when navigating between them. */
+html {
+  scrollbar-gutter: stable;
+}
 body {
   color: var(--app-text);
   -webkit-font-smoothing: antialiased;
