@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import {
@@ -101,7 +101,7 @@ export default function ApiKeys() {
           )}
         </Text>
         <Text size="sm" mt={4}>
-          MCP: <Code>{origin}/api/mcp</Code> ·{" "}
+          MCP: <Code>{origin}/mcp</Code> ·{" "}
           <Code>Authorization: Bearer kr_…</Code>
         </Text>
       </Alert>

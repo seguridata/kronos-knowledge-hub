@@ -1,4 +1,4 @@
-# API y conector MCP de Kronos
+﻿# API y conector MCP de Kronos
 
 ## 1. Crear una llave
 Ajustes → **API keys** (solo owner/admin). Elige nombre, alcance (`read` o `write`) y caducidad (máx. 365 días). La llave (`kr_...`) se muestra una sola vez.
@@ -24,17 +24,17 @@ curl -X POST https://docs.seguridata.com/api/search \
 ```
 
 ## 3. Conector MCP
-Endpoint: `https://docs.seguridata.com/api/mcp` (Streamable HTTP, sin estado).
+Endpoint: `https://docs.seguridata.com/mcp` (Streamable HTTP, sin estado).
 
 Herramientas: `list_spaces`, `search_pages` (híbrida), `get_page`, `list_pages`; con llave `write` además `create_page` y `update_page`.
 
 Claude Code:
 ```bash
-claude mcp add --transport http kronos https://docs.seguridata.com/api/mcp \
+claude mcp add --transport http kronos https://docs.seguridata.com/mcp \
   --header "Authorization: Bearer kr_xxx"
 ```
 Otros clientes (config JSON):
 ```json
-{ "mcpServers": { "kronos": { "type": "http", "url": "https://docs.seguridata.com/api/mcp",
+{ "mcpServers": { "kronos": { "type": "http", "url": "https://docs.seguridata.com/mcp",
   "headers": { "Authorization": "Bearer kr_xxx" } } } }
 ```
