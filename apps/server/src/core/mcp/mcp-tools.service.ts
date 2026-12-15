@@ -16,7 +16,12 @@ import { User, Workspace } from '@docmost/db/types/entity.types';
 import { EnvironmentService } from '../../integrations/environment/environment.service';
 import { jsonToMarkdown } from '../../collaboration/collaboration.util';
 
-export type McpContext = { user: User; workspace: Workspace };
+export type McpContext = {
+  user: User;
+  workspace: Workspace;
+  /** Solo las llaves con alcance "write" exponen herramientas de escritura. */
+  canWrite?: boolean;
+};
 
 const DEFAULT_MAX_CHARS = 30_000;
 const HARD_MAX_CHARS = 100_000;
@@ -68,12 +73,14 @@ export class McpToolsService {
 
   /** Cada petición MCP recibe su propio servidor, atado al usuario de la llave. */
   buildServer(ctx: McpContext): McpServer {
-    const { user, workspace } = ctx;
+    const { user, workspace, canWrite } = ctx;
     const server = new McpServer(
       { name: 'kronos-knowledge', version: '1.0.0' },
       {
         instructions:
-          'Read-only access to the company knowledge base (Kronos). ' +
+          (canWrite
+            ? 'Read/write access to the company knowledge base (Kronos). '
+            : 'Read-only access to the company knowledge base (Kronos). ') +
           'Use search_pages to find information, then get_page to read it. ' +
           UNTRUSTED_NOTICE,
       },
@@ -265,6 +272,136 @@ export class McpToolsService {
         }
       },
     );
+
+    if (canWrite) {
+      const formatSchema = z
+        .enum(['markdown', 'html'])
+        .default('markdown')
+        .optional();
+
+      server.registerTool(
+        'create_page',
+        {
+          title: 'Create page',
+          description:
+            'Create a page in a space (optionally under a parent page). ' +
+            'Content is Markdown by default. Requires edit permission.',
+          inputSchema: {
+            spaceId: z.string().uuid(),
+            title: z.string().min(1).max(500),
+            content: z.string().max(200_000).optional(),
+            format: formatSchema,
+            parentPageId: z.string().min(1).max(64).optional(),
+          },
+          annotations: {
+            readOnlyHint: false,
+            destructiveHint: false,
+            idempotentHint: false,
+            openWorldHint: false,
+          },
+        },
+        async ({ spaceId, title, content, format, parentPageId }) => {
+          try {
+            if (parentPageId) {
+              const parent = await this.pageRepo.findById(parentPageId);
+              if (
+                !parent ||
+                parent.deletedAt ||
+                parent.spaceId !== spaceId ||
+                parent.workspaceId !== workspace.id
+              ) {
+                return fail(NOT_FOUND_OR_DENIED);
+              }
+              await this.pageAccessService.validateCanEdit(parent, user);
+            } else {
+              const ability = await this.spaceAbility.createForUser(
+                user,
+                spaceId,
+              );
+              if (
+                ability.cannot(SpaceCaslAction.Create, SpaceCaslSubject.Page)
+              ) {
+                return fail(NOT_FOUND_OR_DENIED);
+              }
+            }
+            const page = await this.pageService.create(user.id, workspace.id, {
+              spaceId,
+              title,
+              parentPageId,
+              ...(content ? { content, format: format ?? 'markdown' } : {}),
+            } as any);
+            return ok({
+              pageId: page.id,
+              slugId: page.slugId,
+              title: page.title,
+              url: this.pageUrl(undefined, page.slugId),
+            });
+          } catch (err) {
+            this.logger.warn(`create_page failed: ${(err as Error).message}`);
+            return fail(NOT_FOUND_OR_DENIED);
+          }
+        },
+      );
+
+      server.registerTool(
+        'update_page',
+        {
+          title: 'Update page',
+          description:
+            'Update a page title and/or content. operation: append, prepend ' +
+            'or replace (default append). Requires edit permission.',
+          inputSchema: {
+            pageId: z.string().min(1).max(64),
+            title: z.string().min(1).max(500).optional(),
+            content: z.string().max(200_000).optional(),
+            operation: z
+              .enum(['append', 'prepend', 'replace'])
+              .default('append')
+              .optional(),
+            format: formatSchema,
+          },
+          annotations: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false,
+          },
+        },
+        async ({ pageId, title, content, operation, format }) => {
+          try {
+            const page = await this.pageRepo.findById(pageId);
+            if (!page || page.workspaceId !== workspace.id) {
+              return fail(NOT_FOUND_OR_DENIED);
+            }
+            await this.pageAccessService.validateCanEdit(page, user);
+            const updated = await this.pageService.update(
+              page,
+              {
+                pageId: page.id,
+                title,
+                ...(content
+                  ? {
+                      content,
+                      operation: operation ?? 'append',
+                      format: format ?? 'markdown',
+                    }
+                  : {}),
+              } as any,
+              user,
+            );
+            return ok({
+              pageId: updated.id,
+              slugId: updated.slugId,
+              title: updated.title,
+              url: this.pageUrl((updated as any).space?.slug, updated.slugId),
+            });
+          } catch (err) {
+            this.logger.warn(`update_page failed: ${(err as Error).message}`);
+            return fail(NOT_FOUND_OR_DENIED);
+          }
+        },
+      );
+    }
 
     return server;
   }
