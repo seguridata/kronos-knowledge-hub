@@ -5,14 +5,17 @@ import {
   Card,
   createTheme,
   CSSVariablesResolver,
+  defaultVariantColorsResolver,
   Drawer,
   Menu,
   MantineColorsTuple,
   Modal,
   Overlay,
   Popover,
+  SegmentedControl,
   Tabs,
   Tooltip,
+  VariantColorsResolver,
   v8CssVariablesResolver,
 } from "@mantine/core";
 
@@ -26,21 +29,18 @@ import {
 const overlayTransitionProps = {
   transition: "fade",
   duration: 180,
-  timingFunction: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+  timingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
 } as const;
 
-// Frosted glass for floating surfaces (modal, drawer, menu, popover,
-// Spotlight). `light-dark()` is a <color> function only — using it for
-// backdrop-filter makes the declaration invalid and the browser drops the
-// Gaussian blur, leaving a see-through panel. Keep blur as a real filter.
-const glassFilter = "none";
-const glassSurfaceStyle = {
+// Solid raised surface for everything that floats (modal, drawer, menu,
+// popover, Spotlight).
+const floatingSurfaceStyle = {
   backgroundColor: "var(--app-surface-raised)",
   backgroundImage: "none",
-  backdropFilter: glassFilter,
-  WebkitBackdropFilter: glassFilter,
-  border: "1px solid var(--app-border)",
-  boxShadow: "0 20px 60px rgb(0 0 0 / 18%)",
+  backdropFilter: "none",
+  WebkitBackdropFilter: "none",
+  border: 0,
+  boxShadow: "var(--app-shadow-raised)",
 } as const;
 
 // Modals/drawers still block page scrolling, but keep the page scrollbar in
@@ -50,10 +50,24 @@ const glassSurfaceStyle = {
 const keepScrollbarProps = { removeScrollBar: false } as const;
 
 const overlayScrimProps = {
-  backgroundOpacity: 0.5,
-  blur: 3,
-  color: "#050505",
+  backgroundOpacity: 0.4,
+  blur: 2,
+  color: "#191919",
 } as const;
+
+// Mantine's own gray leans blue; this one matches the app canvas.
+const gray: MantineColorsTuple = [
+  "#f7f8f8",
+  "#f1f2f2",
+  "#e8eaea",
+  "#dfe1e1",
+  "#c9cccc",
+  "#aeb2b2",
+  "#868a8a",
+  "#55595a",
+  "#3b3e3e",
+  "#232525",
+];
 
 const blue: MantineColorsTuple = [
   "#e7f3ff",
@@ -125,14 +139,39 @@ const dark: MantineColorsTuple = [
 const fontFamily =
   "Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
+// Primary actions are ink on paper, and flip to paper on ink in dark mode.
+// Mantine's own "dark" color stays almost black in both schemes, so the
+// filled variant reads the scheme-aware tokens from workspace-design.css.
+const variantColorResolver: VariantColorsResolver = (input) => {
+  if (input.color === "dark" && input.variant === "filled") {
+    return {
+      background: "var(--app-ink)",
+      hover: "var(--app-ink-hover)",
+      color: "var(--app-on-ink)",
+      border: "1px solid transparent",
+    };
+  }
+  if (input.color === "dark" && input.variant === "subtle") {
+    return {
+      background: "transparent",
+      hover: "var(--app-hover)",
+      color: "var(--app-text)",
+      border: "1px solid transparent",
+    };
+  }
+  return defaultVariantColorsResolver(input);
+};
+
 export const theme = createTheme({
   fontFamily,
+  variantColorResolver,
   headings: {
     fontFamily,
     fontWeight: "600",
   },
   colors: {
     blue,
+    gray,
     red,
     seguridataGreen,
     dark,
@@ -144,16 +183,20 @@ export const theme = createTheme({
   // which is how the "Buscar espacios" Select focus ring (and every other
   // unstyled input/interactive control) was still rendering blue even
   // though the sidebar's own nav-link CSS had been re-themed. Components
-  // that need to stay off-brand-green (Button defaults to gray below,
+  // that need to stay off-brand-green (Button defaults to ink below,
   // Tabs already pins seguridataGreen explicitly) keep working because
   // their own defaultProps/color still win over this theme-level default.
   primaryColor: "seguridataGreen",
   defaultRadius: "sm",
   components: {
-    // Primary actions (e.g. "Create space") default to gray instead of
-    // Mantine's default blue, keeping the brand green reserved for the
-    // subtle accents above. Buttons with an explicit color prop are
-    // unaffected.
+    // Primary actions (e.g. "Create space") default to ink, keeping the brand
+    // green reserved for the subtle accents above. Buttons with an explicit
+    // color prop are unaffected.
+    SegmentedControl: SegmentedControl.extend({
+      defaultProps: {
+        radius: "xl",
+      },
+    }),
     Avatar: Avatar.extend({
       defaultProps: {
         radius: "md",
@@ -161,7 +204,7 @@ export const theme = createTheme({
     }),
     Button: Button.extend({
       defaultProps: {
-        color: "gray",
+        color: "dark",
       },
       classNames: { root: "app-pressable" },
     }),
@@ -209,7 +252,7 @@ export const theme = createTheme({
       },
       classNames: { content: "app-glass" },
       styles: {
-        content: glassSurfaceStyle,
+        content: floatingSurfaceStyle,
         header: { backgroundColor: "transparent" },
       },
     }),
@@ -221,14 +264,14 @@ export const theme = createTheme({
       },
       classNames: { content: "app-glass" },
       styles: {
-        content: glassSurfaceStyle,
+        content: floatingSurfaceStyle,
         header: { backgroundColor: "transparent" },
       },
     }),
     Menu: Menu.extend({
       defaultProps: { transitionProps: overlayTransitionProps },
       classNames: { dropdown: "app-glass" },
-      styles: { dropdown: glassSurfaceStyle },
+      styles: { dropdown: floatingSurfaceStyle },
     }),
     Popover: Popover.extend({
       defaultProps: { transitionProps: overlayTransitionProps },
@@ -240,7 +283,7 @@ export const theme = createTheme({
       // one reliable signal to tell them apart. Combobox dropdowns are very
       // often nested inside another already-glass surface (a Select inside
       // a Popover, like the space switcher's "Buscar espacios"), so giving
-      // them the same translucent+blurred glassSurfaceStyle stacks two
+      // them the same translucent+blurred floatingSurfaceStyle stacks two
       // blurred layers and the text behind bleeds through unreadably. Give
       // Combobox-family dropdowns a solid, unblurred surface instead —
       // fixed at the source, app-wide, rather than per-instance.
@@ -255,18 +298,15 @@ export const theme = createTheme({
         props.withRoles === false
           ? {
               dropdown: {
-                backgroundColor:
-                  "light-dark(var(--mantine-color-body), rgba(20, 20, 20, 0.94))",
+                backgroundColor: "var(--app-surface-raised)",
                 backgroundImage: "none",
                 backdropFilter: "none",
                 WebkitBackdropFilter: "none",
-                border:
-                  "1px solid light-dark(var(--mantine-color-gray-3), rgba(255, 255, 255, 0.1))",
-                boxShadow:
-                  "light-dark(var(--mantine-shadow-md), 0 8px 32px rgba(0, 0, 0, 0.35))",
+                border: 0,
+                boxShadow: "var(--app-shadow-raised)",
               },
             }
-          : { dropdown: glassSurfaceStyle },
+          : { dropdown: floatingSurfaceStyle },
     }),
     // Size badges to their content; fit-content collapses inside table cells.
     Badge: Badge.extend({
@@ -322,7 +362,7 @@ export const mantineCssResolver: CSSVariablesResolver = (theme) => ({
   },
   light: {
     ...v8CssVariablesResolver(theme).light,
-    "--mantine-color-dimmed": "#4b5563",
+    "--mantine-color-dimmed": "#55595a",
     "--mantine-color-dark-light-color": "#4e5359",
     "--mantine-color-dark-light-hover": "var(--mantine-color-gray-light-hover)",
     // Override the semantic error color so input error text / borders /
@@ -341,8 +381,8 @@ export const mantineCssResolver: CSSVariablesResolver = (theme) => ({
     // stays visually distinct from real text while clearing the bar with a
     // safe margin. Affects placeholders across all Mantine inputs.
     "--mantine-color-placeholder": "#686868",
-    "--mantine-color-seguridataGreen-light-color": "#466600",
-    "--mantine-color-anchor": "#466600",
+    "--mantine-color-seguridataGreen-light-color": "#4c7000",
+    "--mantine-color-anchor": "#4c7000",
     // Bump variant="light" red text from red.6 (#d43535, 4.17:1 on the
     // 10% red-over-white blended pink background — fails WCAG AA 4.5:1)
     // to red.7 (#bc2727, 5.26:1). Affects every <Button color="red"
@@ -360,7 +400,8 @@ export const mantineCssResolver: CSSVariablesResolver = (theme) => ({
   },
   dark: {
     ...v8CssVariablesResolver(theme).dark,
-    "--mantine-color-anchor": "#b8e568",
+    "--mantine-color-dimmed": "#b4b8b8",
+    "--mantine-color-anchor": "#b5e04f",
     "--mantine-color-dark-light-color": "var(--mantine-color-gray-4)",
     "--mantine-color-dark-light-hover": "var(--mantine-color-default-hover)",
   },

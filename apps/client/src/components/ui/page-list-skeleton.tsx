@@ -1,21 +1,5 @@
-import { Skeleton } from '@mantine/core';
+import { PageRowsSkeleton } from "@/components/common/page-rows";
 
 export default function PageListSkeleton() {
-  return (
-    <>
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-      <Skeleton height={25} my="xs" radius="xs" />
-    </>
-  );
+  return <PageRowsSkeleton />;
 }

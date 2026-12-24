@@ -1,0 +1,108 @@
+.panel {
+  overflow: hidden;
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  background: var(--cover);
+  color: var(--on-cover);
+}
+
+.name {
+  max-width: 100%;
+  margin: 16px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.members {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.faces {
+  display: flex;
+}
+
+.faces > * + * {
+  margin-left: -8px;
+}
+
+.restricted {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.star {
+  border-radius: 999px;
+  background: var(--app-surface);
+}
+
+.pages {
+  min-width: 0;
+  padding: 16px;
+}
+
+.pagesHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 4px 8px;
+}
+
+.pagesHeader h4 {
+  margin: 0 auto 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pagesHeader > :not(h4) {
+  flex-shrink: 0;
+}
+
+@media (max-width: 62em) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pages {
+    padding: 10px;
+  }
+}

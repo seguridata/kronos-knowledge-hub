@@ -121,7 +121,7 @@ export default function SessionList() {
                       {session.deviceName || t("Unknown device")}
                     </Text>
                     {session?.isCurrentDevice && (
-                      <Text size="xs" c="blue">
+                      <Text size="xs" c="var(--app-accent-ink)">
                         {t("This Device")}
                       </Text>
                     )}

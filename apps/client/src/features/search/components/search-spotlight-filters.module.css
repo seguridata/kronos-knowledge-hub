@@ -6,8 +6,8 @@
   max-width: 100%;
   overflow-x: auto;
   padding: 8px 3px 12px;
-  border-bottom: 1px solid var(--app-border, light-dark(#deded8, #393939));
-  font-family: Poppins, var(--mantine-font-family);
+  border-bottom: 1px solid var(--app-border);
+  font-family: var(--mantine-font-family);
   scrollbar-width: thin;
   overscroll-behavior-inline: contain;
   scroll-padding-inline: 3px;
@@ -22,23 +22,23 @@
   min-height: 36px;
   height: auto;
   padding: 6px 12px;
-  border: 1px solid var(--app-border, light-dark(#deded8, #393939));
+  border: 1px solid var(--app-border);
   border-radius: 5px;
-  background: var(--app-surface, light-dark(#fafaf8, #242424));
-  color: light-dark(#4c4c47, #d3d3cb);
+  background: var(--app-surface);
+  color: var(--app-text);
 
   @mixin hover {
-    background: light-dark(#efefea, #303030);
-    color: light-dark(#191919, #fff);
+    background: var(--app-hover);
+    color: var(--app-text);
   }
 
   &[aria-expanded="true"] {
-    border-color: light-dark(#74983a, #84bd00);
-    background: light-dark(#edf3df, #29301d);
+    border-color: var(--app-focus);
+    background: var(--app-accent-soft);
   }
 
   &:focus-visible {
-    outline: 2px solid light-dark(#537900, #84bd00);
+    outline: 3px solid var(--app-focus);
     outline-offset: 2px;
   }
 

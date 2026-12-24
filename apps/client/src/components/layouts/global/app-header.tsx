@@ -2,7 +2,6 @@ import {
   ActionIcon,
   Box,
   Group,
-  Text,
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
@@ -10,7 +9,7 @@ import classes from "./app-header.module.css";
 import React from "react";
 import TopMenu from "@/components/layouts/global/top-menu.tsx";
 import { Link, useLocation } from "react-router-dom";
-import { IconSparkles } from "@tabler/icons-react";
+import { IconHome, IconSparkles } from "@tabler/icons-react";
 import useToggleAside from "@/hooks/use-toggle-aside.tsx";
 import APP_ROUTE from "@/lib/app-route.ts";
 import { useAtom } from "jotai";
@@ -32,8 +31,6 @@ import {
 import { NotificationPopover } from "@/features/notification/components/notification-popover.tsx";
 import { workspaceAtom } from "@/features/user/atoms/current-user-atom.ts";
 
-const links = [{ link: APP_ROUTE.HOME, label: "Home" }];
-
 export function AppHeader() {
   const { t } = useTranslation();
   const [mobileOpened] = useAtom(mobileSidebarAtom);
@@ -48,23 +45,9 @@ export function AppHeader() {
 
   const isPageRoute = location.pathname.includes("/p/");
 
-  const items = links.map((link) => {
-    const isActive =
-      location.pathname === link.link ||
-      (link.link === APP_ROUTE.HOME && location.pathname === "/");
-
-    return (
-      <Link
-        key={link.label}
-        to={link.link}
-        className={classes.link}
-        data-active={isActive || undefined}
-        aria-current={isActive ? "page" : undefined}
-      >
-        {t(link.label)}
-      </Link>
-    );
-  });
+  // The global sidebar already has Home. Spaces, settings and AI replace that
+  // sidebar with their own, so only there the header offers the way back.
+  const showHomeLink = /^\/(s|settings|ai)(\/|$)/.test(location.pathname);
 
   return (
     <>
@@ -75,14 +58,14 @@ export function AppHeader() {
         gap="sm"
         className={classes.headerInner}
       >
-        <Group wrap="nowrap" gap="sm">
+        <Group wrap="nowrap" gap={8} className={classes.start}>
           <Tooltip label={t("Sidebar toggle")}>
             <SidebarToggle
               aria-label={t("Sidebar toggle")}
               opened={mobileOpened}
               onClick={toggleMobile}
               hiddenFrom="sm"
-              size="sm"
+              size={44}
             />
           </Tooltip>
 
@@ -92,43 +75,47 @@ export function AppHeader() {
               opened={desktopOpened}
               onClick={toggleDesktop}
               visibleFrom="sm"
-              size="sm"
+              size={44}
             />
           </Tooltip>
 
           <Link
             to="/home"
             className={classes.brand}
-            aria-label="SeguriData — Kronos"
+            aria-label="SeguriData Knowledge"
           >
             <Box className={classes.brandIcon}>
               <img
-                src="/icons/favicon-32x32.png"
-                alt="Seguridata"
-                width={22}
-                height={22}
+                src="/icons/app-icon-192x192.png"
+                alt=""
+                width={30}
+                height={30}
               />
             </Box>
             <span className={classes.brandName}>
-              SeguriData<span className={classes.productName}>Kronos</span>
+              <span className={classes.companyName}>SeguriData</span>{" "}
+              <span className={classes.productName}>Knowledge</span>
             </span>
           </Link>
 
-          <Group ml={20} gap={5} className={classes.links} visibleFrom="md">
-            {items}
-          </Group>
+          {showHomeLink && (
+            <Box visibleFrom="md">
+              <Link to={APP_ROUTE.HOME} className={classes.link}>
+                <IconHome size={18} stroke={1.8} aria-hidden />
+                {t("Home")}
+              </Link>
+            </Box>
+          )}
         </Group>
 
-        <div>
-          <Group visibleFrom="sm">
-            <SearchControl onClick={searchSpotlight.open} />
-          </Group>
-          <Group hiddenFrom="sm">
-            <SearchMobileControl onSearch={searchSpotlight.open} />
-          </Group>
-        </div>
+        <Box visibleFrom="sm" className={classes.search}>
+          <SearchControl onClick={searchSpotlight.open} />
+        </Box>
 
-        <Group wrap="nowrap" gap="sm" className={classes.accountControls}>
+        <Group wrap="nowrap" gap={4} className={classes.accountControls}>
+          <Box hiddenFrom="sm">
+            <SearchMobileControl onSearch={searchSpotlight.open} />
+          </Box>
           {aiChatEnabled && (
             <>
               <UnstyledButton
@@ -154,7 +141,7 @@ export function AppHeader() {
                   to="/ai"
                   variant="subtle"
                   color="dark"
-                  size="sm"
+                  size={44}
                   hiddenFrom="sm"
                   aria-label={t("AI Chat")}
                   onClick={(e: React.MouseEvent) => {

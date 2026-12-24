@@ -89,7 +89,7 @@ export default function Trash() {
   };
 
   return (
-    <Container size="lg" py="lg">
+    <Container size="lg" py="lg" px={{ base: 4, sm: "md" }}>
       <Stack gap="md">
         <Group justify="space-between" mb="md">
           <Title order={2}>{t("Trash")}</Title>

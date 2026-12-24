@@ -1,0 +1,24 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 10px 0 5px;
+  border-radius: 999px;
+  color: var(--app-text-muted);
+  font-size: 14px;
+  text-decoration: none;
+
+  @mixin hover {
+    color: var(--app-text);
+    background: var(--app-hover);
+  }
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

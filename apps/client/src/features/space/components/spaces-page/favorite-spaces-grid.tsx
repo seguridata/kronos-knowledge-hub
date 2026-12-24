@@ -1,4 +1,4 @@
-import { Text, SimpleGrid, Card, rem, Group, Box, Button, Title } from "@mantine/core";
+import { Box, Button, Group, Title } from "@mantine/core";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -9,7 +9,7 @@ import { getSpaceUrl } from "@/lib/config";
 import { prefetchSpace } from "@/features/space/queries/space-query";
 import StarButton from "@/features/favorite/components/star-button";
 import { IconChevronDown } from "@tabler/icons-react";
-import spaceClasses from "../space-grid.module.css";
+import classes from "./favorite-spaces-grid.module.css";
 
 const INITIAL_COUNT = 8;
 
@@ -30,55 +30,42 @@ export default function FavoriteSpacesGrid() {
 
   return (
     <Box mb="xl">
-      <Title order={2} size="h6" fw={500} mb="md">
+      <Title order={2} fz={20} fw={600} mb={14}>
         {t("Favorite spaces")}
       </Title>
 
-      <SimpleGrid cols={{ base: 1, xs: 2, sm: 4 }}>
+      <ul className={classes.grid}>
         {visibleSpaces.map((fav) => (
-          <Card
+          <li
             key={fav.id}
-            p="xs"
-            radius="md"
-            component={Link}
-            to={getSpaceUrl(fav.space!.slug)}
-            onMouseEnter={() =>
-              prefetchSpace(fav.space!.slug, fav.space!.id)
-            }
-            className={`${spaceClasses.card} app-glass-surface`}
-            withBorder
+            className={classes.card}
+            onMouseEnter={() => prefetchSpace(fav.space!.slug, fav.space!.id)}
           >
-            <Card.Section className={spaceClasses.cardSection} h={40}>
-              <div className={spaceClasses.starButton} data-favorited="true">
-                <StarButton
-                  type="space"
-                  spaceId={fav.space!.id}
-                  name={fav.space!.name}
-                  size={16}
-                />
-              </div>
-            </Card.Section>
             <CustomAvatar
               name={fav.space!.name}
               avatarUrl={fav.space!.logo}
               type={AvatarIconType.SPACE_ICON}
-              color="initials"
-              variant="filled"
-              size="md"
-              mt={rem(-20)}
+              size={36}
             />
-            <Text fz="md" fw={500} mt="xs" className={spaceClasses.title}>
+            <Link to={getSpaceUrl(fav.space!.slug)} className={classes.link}>
               {fav.space!.name}
-            </Text>
-          </Card>
+              <span className={classes.hitArea} />
+            </Link>
+            <span className={classes.star}>
+              <StarButton
+                type="space"
+                spaceId={fav.space!.id}
+                name={fav.space!.name}
+              />
+            </span>
+          </li>
         ))}
-      </SimpleGrid>
+      </ul>
 
       {!expanded && allSpaces.length > INITIAL_COUNT && (
         <Group justify="center" mt="sm">
           <Button
             variant="subtle"
-            size="xs"
             rightSection={<IconChevronDown size={14} />}
             onClick={() => setExpanded(true)}
           >

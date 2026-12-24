@@ -5,9 +5,9 @@
   width: 100%;
   min-height: 0;
   padding: 0 16px 12px;
-  background: var(--app-surface, light-dark(#fafaf8, #191919));
-  color: light-dark(#191919, #f3f3ef);
-  font-family: Poppins, var(--mantine-font-family);
+  background: var(--app-canvas);
+  color: var(--app-text);
+  font-family: var(--mantine-font-family);
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-width: thin;
@@ -17,11 +17,7 @@
 .section {
   flex-shrink: 0;
   margin-inline: -16px;
-  margin-bottom: 16px;
-
-  &:not(:last-of-type) {
-    border-bottom: 1px solid var(--app-border, light-dark(#deded8, #393939));
-  }
+  margin-bottom: 8px;
 }
 
 .sectionPages {
@@ -44,28 +40,25 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 38px;
+  min-height: 44px;
   margin-block: 2px;
-  padding: 8px 10px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  font-size: var(--mantine-font-size-sm);
+  padding: 8px 12px;
+  border-radius: var(--app-radius-inner);
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--app-text-muted, light-dark(#61615c, #b7b7b0));
+  color: var(--app-text-muted);
   text-decoration: none;
 
   @mixin hover {
-    background: light-dark(#efefea, #282828);
-    color: light-dark(#191919, #fff);
+    background: var(--app-hover);
+    color: var(--app-text);
   }
 
   &:focus-visible {
-    outline: 2px solid light-dark(#537900, #84bd00);
+    outline: 3px solid var(--app-focus);
     outline-offset: 2px;
   }
-
-  @media (max-width: $mantine-breakpoint-sm) { min-height: 44px; }
 }
 
 .menuItemInner {
@@ -94,52 +87,48 @@
   margin-bottom: 8px;
 
   > :global(.mantine-Text-root) {
-    color: var(--app-text-muted, light-dark(#61615c, #b7b7b0));
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--app-text-muted);
+    font-size: 13px;
+    font-weight: 500;
   }
 
   :global(.mantine-ActionIcon-root) {
-    min-width: 28px;
-    min-height: 28px;
-    border-color: var(--app-border, light-dark(#deded8, #393939));
-    border-radius: 4px;
-    box-shadow: none;
+    min-width: 32px;
+    min-height: 32px;
 
     @media (max-width: $mantine-breakpoint-sm) {
-      min-width: 36px;
-      min-height: 36px;
+      min-width: 44px;
+      min-height: 44px;
     }
   }
 }
 
 .pageLink {
   display: block;
-  padding: 8px 10px;
+  padding: 8px 12px;
   text-decoration: none;
-  border-radius: 5px;
-  font-size: var(--mantine-font-size-sm);
-  color: var(--app-text-muted, light-dark(#61615c, #b7b7b0));
+  border-radius: var(--app-radius-inner);
+  font-size: 15px;
+  color: var(--app-text-muted);
   line-height: 1.5;
   font-weight: 500;
 
   @mixin hover {
-    background: light-dark(#efefea, #282828);
-    color: light-dark(#191919, #fff);
+    background: var(--app-hover);
+    color: var(--app-text);
   }
 
   &:focus-visible {
-    outline: 2px solid light-dark(#537900, #84bd00);
+    outline: 3px solid var(--app-focus);
     outline-offset: -2px;
   }
 }
 
 .activeButton,
 .activeButton:hover {
-  background: light-dark(#edf3df, #29301d);
-  border-color: light-dark(#d7e3bb, #46532b);
-  color: light-dark(#191919, #f3f3ef);
-  box-shadow: inset 3px 0 #84bd00;
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+
+  svg { color: var(--app-accent-ink); }
 }

@@ -16,6 +16,7 @@ import "@/styles/workspace-design.css";
 
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
+import { MotionConfig } from "motion/react";
 import { mantineCssResolver, theme } from "@/theme";
 import { MantineProvider } from "@mantine/core";
 import { BrowserRouter } from "react-router-dom";
@@ -64,7 +65,9 @@ root.render(
           <Notifications position="bottom-center" limit={3} zIndex={10000} />
           <HelmetProvider>
             <PostHogProvider client={posthog}>
-              <App />
+              <MotionConfig reducedMotion="user">
+                <App />
+              </MotionConfig>
             </PostHogProvider>
           </HelmetProvider>
         </QueryClientProvider>

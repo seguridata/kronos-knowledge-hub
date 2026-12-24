@@ -21,7 +21,7 @@ export default function WorkspaceInvitesTable() {
 
   return (
     <>
-      <Alert variant="light" color="blue" icon={<IconInfoCircle />}>
+      <Alert variant="light" color="seguridataGreen" icon={<IconInfoCircle />}>
         {t(
           "Invited members who are yet to accept their invitation will appear here.",
         )}

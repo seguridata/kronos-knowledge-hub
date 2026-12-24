@@ -1,13 +1,12 @@
 import React from "react";
 import {
-  IconLayoutSidebarRightCollapse,
-  IconLayoutSidebarRightExpand
+  IconLayoutSidebar,
+  IconLayoutSidebarFilled,
 } from "@tabler/icons-react";
-import { ActionIcon, BoxProps, ElementProps, MantineColor, MantineSize } from "@mantine/core";
+import { ActionIcon, ActionIconProps, BoxProps, ElementProps } from "@mantine/core";
 
 export interface SidebarToggleProps extends BoxProps, ElementProps<"button"> {
-  size?: MantineSize | `compact-${MantineSize}` | (string & {});
-  color?: MantineColor;
+  size?: ActionIconProps["size"];
   opened?: boolean;
 }
 
@@ -19,13 +18,13 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
         aria-expanded={opened}
         {...others}
         variant="subtle"
-        color="gray"
+        color="dark"
         ref={ref}
       >
         {opened ? (
-          <IconLayoutSidebarRightExpand />
+          <IconLayoutSidebar size={21} stroke={1.8} />
         ) : (
-          <IconLayoutSidebarRightCollapse />
+          <IconLayoutSidebarFilled size={21} />
         )}
       </ActionIcon>
     );

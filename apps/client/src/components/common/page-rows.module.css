@@ -1,0 +1,138 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 190px) 104px 44px;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 60px;
+  padding-inline: 8px 4px;
+  border-radius: 14px;
+  transition: background-color 140ms ease;
+}
+
+.list[data-compact] .row {
+  grid-template-columns: 40px minmax(0, 1fr) 104px 44px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--app-surface-subtle);
+  color: var(--app-text);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.icon :global(.mantine-ThemeIcon-root) {
+  color: inherit;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 8px;
+  color: var(--app-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.space {
+  display: flex;
+  min-width: 0;
+}
+
+.time {
+  color: var(--app-text-muted);
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: var(--app-surface-subtle);
+  }
+  .row:hover .icon {
+    background: var(--app-surface);
+  }
+  .title:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--app-accent-green);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+/* On the smallest phones the space keeps only its icon. */
+@container (max-width: 270px) {
+  .space a > :last-child {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* Narrow panels stack the space and time under the title. */
+@container (max-width: 620px) {
+  .row {
+    grid-template:
+      "icon title star" auto
+      "icon meta star" auto / 40px minmax(0, 1fr) 44px;
+    padding-block: 8px;
+  }
+  .list[data-compact] .row {
+    grid-template:
+      "icon title star" auto
+      "icon time star" auto / 40px minmax(0, 1fr) 44px;
+  }
+  .icon {
+    grid-area: icon;
+  }
+  .title {
+    grid-area: title;
+    min-height: 32px;
+  }
+  .space {
+    grid-area: meta;
+    margin-left: -5px;
+    padding-right: 84px;
+  }
+  .time {
+    grid-area: meta;
+    justify-self: end;
+  }
+  .list[data-compact] .time {
+    grid-area: time;
+    justify-self: start;
+  }
+  .star {
+    grid-area: star;
+  }
+}
+
+.skeleton > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding-inline: 8px;
+}

@@ -33,15 +33,12 @@ export default function Spaces() {
 
       <Container size={1000} className={classes.page}>
         <div className={classes.header}>
-          <div>
-            <span className={classes.kicker}>{t("Workspace")}</span>
+          <div className={classes.headerText}>
             <Title order={1} className={classes.title}>
               {t("Spaces")}
             </Title>
             <Text className={classes.description}>
-              {t("A place for every team. Knowledge for everyone.", {
-                defaultValue: "A place for every team. Knowledge for everyone.",
-              })}
+              {t("The spaces you can enter and the people in them.")}
             </Text>
           </div>
           {isAdmin && <CreateSpaceModal />}
@@ -50,9 +47,9 @@ export default function Spaces() {
         <FavoriteSpacesGrid />
 
         <Box className={classes.surface}>
-          <Text size="sm" c="dimmed" mb="md">
+          <Title order={2} className={classes.sectionTitle}>
             {t("All spaces")}
-          </Text>
+          </Title>
 
           {isLoading ? (
             <PageListSkeleton />

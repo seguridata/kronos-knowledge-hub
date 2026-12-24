@@ -74,13 +74,6 @@ export function TitleEditor({
       }),
       EmojiCommand,
     ],
-    onCreate({ editor }) {
-      if (editor) {
-        // @ts-ignore
-        setTitleEditor(editor);
-        setActivePageId(pageId);
-      }
-    },
     onUpdate({ editor }) {
       debounceUpdate();
     },
@@ -106,6 +99,16 @@ export function TitleEditor({
       },
     },
   });
+
+  // Publish the editor once it is committed. Doing it from onCreate also runs
+  // for renders React discards, and each update restarts the pending render, so
+  // a page opened directly (inside the route's Suspense) never appears.
+  useEffect(() => {
+    if (!titleEditor) return;
+    // @ts-ignore
+    setTitleEditor(titleEditor);
+    setActivePageId(pageId);
+  }, [titleEditor, pageId, setTitleEditor]);
 
   useEffect(() => {
     // Canonicalize only the path slug; keep query params (?row=, ?view=

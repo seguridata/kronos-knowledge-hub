@@ -1,30 +1,17 @@
-import {
-  ActionIcon,
-  Group,
-  Text,
-  Tooltip,
-  UnstyledButton,
-} from "@mantine/core";
-import {
-  IconBell,
-  IconCheck,
-  IconFileDescription,
-  IconPointFilled,
-} from "@tabler/icons-react";
-import { Avatar } from "@mantine/core";
-import { CustomAvatar } from "@/components/ui/custom-avatar";
-import { INotification } from "../types/notification.types";
+import { Avatar, Text, Tooltip } from "@mantine/core";
+import { IconBell } from "@tabler/icons-react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useMarkReadMutation } from "../queries/notification-query";
+import { CustomAvatar } from "@/components/ui/custom-avatar";
 import { buildPageUrl, getPageTitle } from "@/features/page/page.utils";
-import { formatRelativeTime } from "../notification.utils";
+import { formattedDate, relativeTime } from "@/lib/time";
+import { INotification } from "../types/notification.types";
+import { useMarkReadMutation } from "../queries/notification-query";
 import classes from "../notification.module.css";
 
 type NotificationItemProps = {
   notification: INotification;
-  onNavigate: () => void;
+  onNavigate?: () => void;
 };
 
 export function NotificationItem({
@@ -33,7 +20,6 @@ export function NotificationItem({
 }: NotificationItemProps) {
   const { t } = useTranslation();
   const markRead = useMarkReadMutation();
-  const [hovered, setHovered] = useState(false);
 
   const isUnread = !notification.readAt;
 
@@ -85,96 +71,68 @@ export function NotificationItem({
 
   const handleClick = () => {
     markReadIfNeeded();
-    onNavigate();
+    onNavigate?.();
   };
 
-  const handleMarkRead = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    markReadIfNeeded();
-  };
+  const createdAt = new Date(notification.createdAt);
 
   return (
-    <UnstyledButton
-      component={Link}
-      to={pageUrl ?? ""}
-      onClick={handleClick}
-      // auxclick fires for all non-primary buttons; guard to middle-click only (button 1)
-      // so that right-click (button 2, context menu) does not mark as read
-      onAuxClick={(e: React.MouseEvent) => e.button === 1 && markReadIfNeeded()}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      w="100%"
-      className={classes.notificationItem}
-    >
-      <Group wrap="nowrap" align="flex-start" gap="sm">
-        {notification.actor ? (
-          <CustomAvatar
-            avatarUrl={notification.actor.avatarUrl}
-            name={notification.actor.name}
-            size="sm"
+    <div className={classes.item} data-unread={isUnread || undefined}>
+      {notification.actor ? (
+        <CustomAvatar
+          avatarUrl={notification.actor.avatarUrl}
+          name={notification.actor.name}
+          size={38}
+        />
+      ) : (
+        <Avatar size={38} color="gray" radius="xl">
+          <IconBell size={18} />
+        </Avatar>
+      )}
+
+      <div className={classes.body}>
+        <Link
+          to={pageUrl ?? ""}
+          onClick={handleClick}
+          // auxclick fires for all non-primary buttons; guard to middle-click only (button 1)
+          // so that right-click (button 2, context menu) does not mark as read
+          onAuxClick={(e: React.MouseEvent) =>
+            e.button === 1 && markReadIfNeeded()
+          }
+          className={classes.message}
+        >
+          <Trans
+            i18nKey={getNotificationMessageKey()}
+            values={{ name: notification.actor?.name }}
+            components={{ bold: <Text span inherit fw={600} /> }}
           />
-        ) : (
-          <Avatar size="sm" color="gray" radius="xl">
-            <IconBell size={14} />
-          </Avatar>
-        )}
-
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <Text size="sm" lineClamp={2}>
-            <Trans
-              i18nKey={getNotificationMessageKey()}
-              values={{ name: notification.actor?.name }}
-              components={{ bold: <Text span fw={600} /> }}
-            />
-          </Text>
-
+        </Link>
+        <span className={classes.meta}>
           {notification.page && (
-            <Group gap={4} mt={2} wrap="nowrap">
-              {notification.page.icon ? (
-                <Text size="xs" style={{ flexShrink: 0 }}>
-                  {notification.page.icon}
-                </Text>
-              ) : (
-                <IconFileDescription
-                  size={14}
-                  stroke={1.5}
-                  style={{ flexShrink: 0, color: "var(--mantine-color-dimmed)" }}
-                />
-              )}
-              <Text size="xs" c="dimmed" lineClamp={1}>
-                {getPageTitle(notification.page.title, undefined, t)}
-              </Text>
-            </Group>
+            <span className={classes.pageTitle}>
+              {notification.page.icon ? `${notification.page.icon} ` : ""}
+              {getPageTitle(notification.page.title, undefined, t)}
+            </span>
           )}
-        </div>
+          <time
+            dateTime={createdAt.toISOString()}
+            title={formattedDate(createdAt)}
+          >
+            {relativeTime(createdAt)}
+          </time>
+        </span>
+      </div>
 
-        <Group gap={4} wrap="nowrap" align="center" style={{ flexShrink: 0 }}>
-          {hovered && isUnread ? (
-            <Tooltip label={t("Mark as read")} withArrow>
-              <ActionIcon
-                variant="subtle"
-                size="sm"
-                onClick={handleMarkRead}
-              >
-                <IconCheck size={14} />
-              </ActionIcon>
-            </Tooltip>
-          ) : (
-            <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
-              {formatRelativeTime(notification.createdAt)}
-            </Text>
-          )}
-
-          {isUnread && (
-            <IconPointFilled
-              size={12}
-              color="var(--mantine-color-blue-filled)"
-              style={{ flexShrink: 0 }}
-            />
-          )}
-        </Group>
-      </Group>
-    </UnstyledButton>
+      {isUnread && (
+        <Tooltip label={t("Mark as read")} withArrow>
+          <button
+            type="button"
+            className={classes.markRead}
+            aria-label={t("Mark as read")}
+            onClick={markReadIfNeeded}
+          />
+        </Tooltip>
+      )}
+    </div>
   );
 }

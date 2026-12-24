@@ -47,18 +47,16 @@ export function SwitchSpace({
           fullWidth
           justify="space-between"
           rightSection={opened ? <IconChevronUp size={18} /> : <IconChevronDown size={18} />}
-          color="gray"
+          color="dark"
           onClick={toggle}
         >
           <CustomAvatar
             name={spaceName}
             avatarUrl={spaceIcon}
             type={AvatarIconType.SPACE_ICON}
-            color="initials"
-            variant="filled"
-            size={20}
+            size={32}
           />
-          <Text className={classes.spaceName} size="md" fw={500} lineClamp={1}>
+          <Text className={classes.spaceName} fw={600} lineClamp={1}>
             {spaceName}
           </Text>
         </Button>

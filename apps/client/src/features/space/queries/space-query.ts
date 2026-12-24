@@ -44,6 +44,16 @@ export function useGetSpacesQuery(
   });
 }
 
+/** One request with the latest pages across every space, used to show what is
+ * inside each space without asking for them one by one. */
+export function useLatestPagesQuery() {
+  return useQuery({
+    queryKey: ["recent-changes", "latest"],
+    queryFn: () => getRecentChanges({ limit: 100 }),
+    refetchOnMount: "always",
+  });
+}
+
 export function useSpaceQuery(spaceId: string): UseQueryResult<ISpace, Error> {
   const query = useQuery({
     queryKey: ["space", spaceId],

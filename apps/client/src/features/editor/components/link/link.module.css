@@ -10,11 +10,11 @@
 
   &:focus {
     border-color: light-dark(
-      var(--mantine-color-blue-4),
-      var(--mantine-color-blue-6)
+      var(--mantine-color-seguridataGreen-4),
+      var(--mantine-color-seguridataGreen-6)
     );
     box-shadow: 0 0 0 1px
-      light-dark(var(--mantine-color-blue-4), var(--mantine-color-blue-6));
+      light-dark(var(--mantine-color-seguridataGreen-4), var(--mantine-color-seguridataGreen-6));
   }
 }
 

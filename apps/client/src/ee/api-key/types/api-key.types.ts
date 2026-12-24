@@ -1,23 +1,25 @@
-import { IUser } from "@/features/user/types/user.types.ts";
+export type ApiKeyScope = "read" | "write";
 
 export interface IApiKey {
   id: string;
   name: string;
-  token?: string;
+  prefix: string;
+  scope: ApiKeyScope;
   creatorId: string;
-  workspaceId: string;
+  creatorName: string | null;
   expiresAt: string | null;
   lastUsedAt: string | null;
   createdAt: string;
-  creator: Partial<IUser>;
+}
+
+export interface ICreatedApiKey
+  extends Omit<IApiKey, "creatorId" | "creatorName" | "lastUsedAt"> {
+  /** Solo se devuelve al crear; después únicamente existe su hash. */
+  key: string;
 }
 
 export interface ICreateApiKeyRequest {
   name: string;
-  expiresAt?: string;
-}
-
-export interface IUpdateApiKeyRequest {
-  apiKeyId: string;
-  name: string;
+  scope?: ApiKeyScope;
+  expiresInDays?: number;
 }

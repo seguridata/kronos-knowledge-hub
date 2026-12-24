@@ -9,7 +9,6 @@ import {
   IconBrightnessFilled,
   IconBrush,
   IconCheck,
-  IconChevronDown,
   IconDeviceDesktop,
   IconLogout,
   IconMoon,
@@ -32,7 +31,6 @@ import APP_ROUTE from "@/lib/app-route.ts";
 import useAuth from "@/features/auth/hooks/use-auth.ts";
 import { CustomAvatar } from "@/components/ui/custom-avatar.tsx";
 import { useTranslation } from "react-i18next";
-import { AvatarIconType } from "@/features/attachments/types/attachment.types.ts";
 
 export default function TopMenu() {
   const { t } = useTranslation();
@@ -57,26 +55,28 @@ export default function TopMenu() {
 
   return (
     <>
-    <Menu width={250} position="bottom-end" withArrow shadow={"lg"}>
+    <Menu width={264} position="bottom-end" shadow={"lg"}>
       <Menu.Target>
-        <UnstyledButton>
-          <Group gap={7} wrap={"nowrap"}>
-            <CustomAvatar
-              avatarUrl={workspace?.logo}
-              name={workspace?.name}
-              variant="filled"
-              size="sm"
-              type={AvatarIconType.WORKSPACE_ICON}
-            />
-            <Text fw={500} size="sm" lh={1.3} mr={3} lineClamp={1}>
-              {workspace?.name}
-            </Text>
-            <IconChevronDown size={16} />
-          </Group>
+        <UnstyledButton
+          aria-label={t("Account menu")}
+          className="app-pressable"
+          style={{
+            display: "grid",
+            placeItems: "center",
+            width: 44,
+            height: 44,
+            borderRadius: 999,
+          }}
+        >
+          <CustomAvatar
+            avatarUrl={user.avatarUrl}
+            name={user.name}
+            size={36}
+          />
         </UnstyledButton>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Label>{t("Workspace")}</Menu.Label>
+        <Menu.Label>{workspace.name}</Menu.Label>
 
         <Menu.Item
           component={Link}
