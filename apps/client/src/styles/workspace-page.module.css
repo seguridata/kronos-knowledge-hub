@@ -11,6 +11,25 @@
   margin-bottom: 28px;
 }
 
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  color: var(--app-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+
+  @mixin hover {
+    color: var(--app-text);
+    text-decoration: underline;
+    text-decoration-color: var(--app-accent-green);
+    text-underline-offset: 4px;
+  }
+}
+
 .headerText {
   min-width: 0;
 }

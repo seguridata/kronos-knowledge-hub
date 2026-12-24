@@ -8,7 +8,7 @@ import {
   Title,
 } from "@mantine/core";
 import { IconPlus, IconUsers } from "@tabler/icons-react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import PageTabs from "@/components/common/page-tabs";
@@ -67,6 +67,9 @@ export default function SpaceHome() {
         ) : (
           space && (
             <>
+              <Link to="/spaces" className={classes.crumb}>
+                {t("Spaces")} / {t("Overview")}
+              </Link>
               <div className={classes.header}>
                 <div className={classes.identity}>
                   <CustomAvatar
