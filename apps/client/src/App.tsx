@@ -43,6 +43,7 @@ const CloudLogin = lazy(() => import("@/ee/pages/cloud-login.tsx"));
 const CreateWorkspace = lazy(() => import("@/ee/pages/create-workspace.tsx"));
 const SharedPage = lazy(() => import("@/pages/share/shared-page.tsx"));
 const Shares = lazy(() => import("@/pages/settings/shares/shares.tsx"));
+const ApiKeys = lazy(() => import("@/pages/settings/api-keys/api-keys.tsx"));
 const ShareLayout = lazy(
   () => import("@/features/share/components/share-layout.tsx"),
 );
@@ -122,6 +123,7 @@ export default function App() {
               <Route path={"groups/:groupId"} element={<GroupInfo />} />
               <Route path={"spaces"} element={<Spaces />} />
               <Route path={"sharing"} element={<Shares />} />
+              <Route path={"api-keys"} element={<ApiKeys />} />
               <Route path={"audit"} element={<AuditLogs />} />
             </Route>
           </Route>

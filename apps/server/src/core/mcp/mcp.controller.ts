@@ -33,8 +33,12 @@ export class McpController {
 
   @Post()
   async handle(@Req() req: FastifyRequest, @Res() reply: FastifyReply) {
-    const { user, workspace } = (req as any).user;
-    const server = this.tools.buildServer({ user, workspace });
+    const { user, workspace, apiKey } = (req as any).user;
+    const server = this.tools.buildServer({
+      user,
+      workspace,
+      canWrite: apiKey?.scope === 'write',
+    });
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined, // sin estado: una petición, un servidor
       enableJsonResponse: true,

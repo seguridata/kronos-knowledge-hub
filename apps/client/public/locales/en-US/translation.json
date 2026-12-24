@@ -1392,5 +1392,16 @@
   "Created by me": "Created by me",
   "Check your connection and try again.": "Check your connection and try again.",
   "No spaces yet": "No spaces yet",
-  "Explore the available spaces to start working with your team.": "Explore the available spaces to start working with your team."
+  "Explore the available spaces to start working with your team.": "Explore the available spaces to start working with your team.",
+  "Failed to create API key": "Failed to create API key",
+  "Only workspace admins can manage API keys.": "Only workspace admins can manage API keys.",
+  "Read only": "Read only",
+  "Read and write": "Read and write",
+  "Expires in (days)": "Expires in (days)",
+  "Create key": "Create key",
+  "Key": "Key",
+  "Revoke this API key?": "Revoke this API key?",
+  "Your new API key": "Your new API key",
+  "Copy it now. It will not be shown again.": "Copy it now. It will not be shown again.",
+  "API keys act with the permissions of the user who created them, so restricted spaces and pages stay protected.": "API keys act with the permissions of the user who created them, so restricted spaces and pages stay protected."
 }

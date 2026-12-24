@@ -1412,5 +1412,16 @@
   "Device Name": "Dispositivo",
   "Last Active": "Última actividad",
   "Now": "Ahora",
-  "Log out": "Cerrar sesión"
+  "Log out": "Cerrar sesión",
+  "Failed to create API key": "No se pudo crear la clave de API",
+  "Only workspace admins can manage API keys.": "Solo los administradores pueden gestionar las claves de API.",
+  "Read only": "Solo lectura",
+  "Read and write": "Lectura y escritura",
+  "Expires in (days)": "Vence en (días)",
+  "Create key": "Crear clave",
+  "Key": "Clave",
+  "Revoke this API key?": "¿Revocar esta clave de API?",
+  "Your new API key": "Tu nueva clave de API",
+  "Copy it now. It will not be shown again.": "Cópiala ahora. No se volverá a mostrar.",
+  "API keys act with the permissions of the user who created them, so restricted spaces and pages stay protected.": "Cada clave usa los permisos de quien la creó, así que los espacios y páginas restringidos siguen protegidos."
 }

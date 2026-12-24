@@ -2,28 +2,18 @@ import api from "@/lib/api-client";
 import {
   ICreateApiKeyRequest,
   IApiKey,
-  IUpdateApiKeyRequest,
+  ICreatedApiKey,
 } from "@/ee/api-key/types/api-key.types";
-import { IPagination, QueryParams } from "@/lib/types.ts";
 
-export async function getApiKeys(
-  params?: QueryParams,
-): Promise<IPagination<IApiKey>> {
-  const req = await api.post("/api-keys", { ...params });
+export async function getApiKeys(): Promise<{ items: IApiKey[] }> {
+  const req = await api.post("/api-keys/list");
   return req.data;
 }
 
 export async function createApiKey(
   data: ICreateApiKeyRequest,
-): Promise<IApiKey> {
-  const req = await api.post<IApiKey>("/api-keys/create", data);
-  return req.data;
-}
-
-export async function updateApiKey(
-  data: IUpdateApiKeyRequest,
-): Promise<IApiKey> {
-  const req = await api.post<IApiKey>("/api-keys/update", data);
+): Promise<ICreatedApiKey> {
+  const req = await api.post<ICreatedApiKey>("/api-keys/create", data);
   return req.data;
 }
 
