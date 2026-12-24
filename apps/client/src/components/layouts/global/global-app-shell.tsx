@@ -199,7 +199,7 @@ export default function GlobalAppShell({
           className={classes.main}
         >
           {isSettingsRoute ? (
-            <Container size={900} pb={80}>
+            <Container size={900} pb={80} px={{ base: 0, sm: "md" }}>
               {children}
             </Container>
           ) : (

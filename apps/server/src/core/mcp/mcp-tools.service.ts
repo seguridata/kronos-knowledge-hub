@@ -73,7 +73,7 @@ export class McpToolsService {
       { name: 'kronos-knowledge', version: '1.0.0' },
       {
         instructions:
-          'Read-only access to the company knowledge base (Kronos). ' +
+          'Read-only access to the company knowledge base (Knowledge). ' +
           'Use search_pages to find information, then get_page to read it. ' +
           UNTRUSTED_NOTICE,
       },

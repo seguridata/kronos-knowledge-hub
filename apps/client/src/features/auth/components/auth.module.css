@@ -1,10 +1,10 @@
 .authPage {
-  --auth-ink: var(--app-text, light-dark(#191919, #f3f3ef));
-  --auth-muted: var(--app-text-muted, light-dark(#62645e, #b0b3aa));
-  --auth-surface: var(--app-surface, light-dark(#fbfcf9, #191919));
-  --auth-field: var(--app-surface-raised, light-dark(#fff, #222320));
-  --auth-border: var(--app-border, light-dark(#d8dcd2, #45483f));
-  --auth-link: var(--app-accent-ink, light-dark(#507800, #a5d34a));
+  --auth-ink: var(--app-text);
+  --auth-muted: var(--app-text-muted);
+  --auth-surface: var(--app-surface);
+  --auth-field: var(--app-surface-subtle);
+  --auth-border: var(--app-border);
+  --auth-link: var(--app-accent-ink);
   min-height: 100svh;
   color: var(--auth-ink);
   background: var(--auth-surface);
@@ -17,121 +17,137 @@
   min-height: 100svh;
 }
 
+/* A quiet desk on the ink side: the brand, a few sheets and the people who
+   write them. */
 .story {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  padding: clamp(2rem, 4.5vw, 5rem);
+  gap: 2rem;
+  margin: 12px 0 12px 12px;
+  padding: clamp(2rem, 3.5vw, 3.5rem);
   overflow: hidden;
-  color: #f5f5ef;
-  background: #191919;
-  border-right: 1px solid #36392f;
-}
-
-.story::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: clamp(2rem, 4.5vw, 5rem);
-  width: 3rem;
-  height: 3px;
-  background: #84bd00;
+  border-radius: var(--app-radius);
+  color: #fff;
+  background: light-dark(#191919, #0c0c0c);
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
+  letter-spacing: -0.02em;
+}
+
+.logo span span {
+  color: #c9cccc;
+  font-weight: 400;
 }
 
 .logo img {
   flex-shrink: 0;
 }
-.storyContent {
-  width: 100%;
-  max-width: 34rem;
-  margin: auto 0;
-}
+
 .brandArt {
-  width: min(100%, 30rem);
-  margin: 0 0 clamp(1.5rem, 3vh, 3rem);
+  position: relative;
+  width: min(100%, 26rem);
+  height: 21rem;
+  margin: auto;
 }
-.brandArt svg {
-  display: block;
-  width: 100%;
-  height: auto;
+
+.sheet {
+  position: absolute;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 58%;
+  height: 13rem;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 60%);
+  animation: sheet-in 420ms var(--app-ease-out) both;
 }
-.artGrid {
-  stroke: #fff;
-  stroke-opacity: 0.045;
+
+.sheet i {
+  height: 8px;
+  border-radius: 999px;
+  background: #e3e5e5;
 }
-.artOrbit {
-  stroke: #a4b77c;
-  stroke-opacity: 0.2;
+
+.sheet i:first-child {
+  width: 55%;
+  height: 12px;
+  background: #191919;
 }
-.artSheetBack {
-  fill: #252b1a;
-  stroke: #536337;
+
+.sheet i:last-of-type {
+  width: 70%;
 }
-.artSheetMiddle {
-  fill: #384825;
-  stroke: #7c9c46;
+
+.sheet:nth-child(1) {
+  --tilt: -7deg;
+  top: 0;
+  left: 0;
+  background: #c9cccc;
 }
-.artSheetFront {
-  fill: #84bd00;
-  stroke: #b5df65;
+
+.sheet:nth-child(1) i:not(:first-child) {
+  background: #aeb2b2;
 }
-.artLines {
-  stroke: #26360b;
-  stroke-width: 3;
-  stroke-linecap: round;
+
+.sheet:nth-child(2) {
+  --tilt: 5deg;
+  top: 2.5rem;
+  right: 0;
+  animation-delay: 60ms;
 }
-.artMark {
-  stroke: #26360b;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+
+.sheet:nth-child(3) {
+  --tilt: -2deg;
+  top: 7rem;
+  left: 18%;
+  background: #e6f2c8;
+  animation-delay: 120ms;
+}
+
+.sheet:nth-child(3) i:not(:first-child) {
+  background: #c5dc8d;
+}
+
+.person {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--tilt));
+  }
+}
+
+.sheet {
+  transform: rotate(var(--tilt));
 }
 
 .story h2 {
-  max-width: 15ch;
+  max-width: 18ch;
   margin: 0;
-  font-size: clamp(2.15rem, 3.5vw, 4rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.055em;
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.story p {
-  max-width: 42ch;
-  margin: 1.5rem 0 0;
-  color: #bcbfb4;
-  font-size: 0.9375rem;
-  line-height: 1.85;
-}
-
-.storyFoot {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #36392f;
-  color: #bcbfb4;
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.storyFoot svg {
-  flex-shrink: 0;
-  color: #84bd00;
-}
 .formPanel {
   display: flex;
   align-items: center;
@@ -163,24 +179,24 @@
   font-size: clamp(1.75rem, 2.4vw, 2.25rem);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   text-align: start;
 }
 
 .container :global(.mantine-InputWrapper-label) {
   margin-bottom: 0.5rem;
   color: var(--auth-ink);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .container :global(.mantine-Input-input) {
   min-height: 3rem;
   border: 1px solid var(--auth-border);
-  border-radius: 0.625rem;
+  border-radius: var(--app-radius-inner);
   color: var(--auth-ink);
   background: var(--auth-field);
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease;
@@ -208,16 +224,15 @@
   min-height: 3rem;
   height: auto;
   padding-block: 0.75rem;
-  border-radius: 0.625rem;
+  border-radius: 999px;
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 .container
   :global(.mantine-Button-root)[type="submit"]:not(:disabled, [data-disabled]) {
-  border-color: #84bd00;
-  color: #191919;
-  background: #84bd00;
+  color: var(--app-on-ink);
+  background: var(--app-ink);
 }
 .container :global(.mantine-Button-label) {
   white-space: normal;
@@ -229,7 +244,7 @@
 .formContent > :global(.mantine-Text-root) {
   margin-top: 1.5rem;
   color: var(--auth-muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.8;
 }
 .formContent :is(a, button, input):focus-visible {
@@ -243,8 +258,7 @@
       :disabled,
       [data-disabled]
     ):hover {
-    background: #95cb19;
-    border-color: #95cb19;
+    background: var(--app-ink-hover);
   }
   .formContent :global(.mantine-Anchor-root):hover {
     text-decoration: underline;
@@ -262,57 +276,30 @@
   }
 }
 
-@media (min-width: 62em) and (max-height: 780px) {
-  .story {
-    gap: 1.5rem;
-    padding-block: 2rem;
-  }
+@media (min-width: 62em) and (max-height: 700px) {
   .brandArt {
-    width: 16rem;
-    margin-bottom: 1.5rem;
+    height: 17rem;
   }
-  .story h2 {
-    font-size: clamp(2rem, 3vw, 3rem);
-  }
-  .story p {
-    margin-top: 1rem;
-  }
-  .formPanel {
-    padding-block: 2.5rem;
+  .sheet {
+    height: 10rem;
   }
 }
 
 @media (max-width: 61.99em) {
   .authGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
   .story {
-    padding: 1.5rem 2rem;
-    border-right: 0;
-    border-bottom: 1px solid #36392f;
+    margin: 12px 12px 0;
+    padding: 1rem 1.25rem;
   }
-  .story::before {
-    left: 2rem;
-  }
-  .storyContent,
-  .storyFoot {
+  .brandArt,
+  .story h2 {
     display: none;
   }
-  .formPanel {
-    padding: 3rem 2rem;
-  }
-}
-
-@media (max-width: 30em) {
-  .story {
-    padding: 1.25rem 1.5rem;
-  }
-  .story::before {
-    left: 1.5rem;
-  }
   .logo {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
   }
   .formPanel {
     padding: 2.5rem 1.5rem;
@@ -320,16 +307,14 @@
 }
 
 @media (max-height: 540px) and (max-width: 61.99em) {
-  .story {
-    padding-block: 1rem;
-  }
   .formPanel {
     padding-block: 1.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .formContent {
+  .formContent,
+  .sheet {
     animation: none;
   }
   .authPage *,

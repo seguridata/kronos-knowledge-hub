@@ -1,9 +1,9 @@
 :root {
-  --wallpaper-base: #f6f7f4;
+  --wallpaper-base: #f1f2f2;
   --wallpaper-image: none;
 }
 :root[data-mantine-color-scheme="dark"] {
-  --wallpaper-base: #111310;
+  --wallpaper-base: #141414;
 }
 html,
 body,
@@ -16,10 +16,10 @@ body,
 }
 :root {
   accent-color: #84bd00;
-  scrollbar-color: light-dark(#c1c8b9, #414a38) transparent;
+  scrollbar-color: light-dark(#c9cccc, #4a4d4d) transparent;
   scrollbar-width: thin;
 }
 ::selection {
-  background: rgb(132 189 0 / 25%);
+  background: rgb(132 189 0 / 32%);
   color: inherit;
 }

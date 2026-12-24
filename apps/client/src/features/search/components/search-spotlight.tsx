@@ -116,6 +116,7 @@ export function SearchSpotlight({ spaceId }: SearchSpotlightProps) {
       <Spotlight.Root
         transitionProps={{ duration: 0 }}
         size="xl"
+        radius={24}
         maxHeight={600}
         store={searchSpotlightStore}
         query={query}

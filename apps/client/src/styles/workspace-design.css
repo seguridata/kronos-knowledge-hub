@@ -1,27 +1,79 @@
-/* Kronos / SeguriData shared product materials. */
+/* SeguriData Knowledge shared product materials. */
+/* Radii: 24px panels and folders, 12px inner pieces, pills for text buttons.
+   Green is an accent only; primary actions are ink on paper. */
 :root {
-  --app-canvas: #f6f7f4;
+  --app-canvas: #f1f2f2;
   --app-surface: #ffffff;
   --app-surface-raised: #ffffff;
-  --app-surface-subtle: #f0f2ed;
-  --app-border: #e2e6dc;
-  --app-text-muted: #62695c;
-  --app-text: #24291f;
-  --app-radius: 16px;
-  --app-shadow: 0 2px 3px rgb(20 30 12 / 2%), 0 8px 24px rgb(20 30 12 / 3%);
-  --app-accent-ink: #466600;
+  --app-surface-subtle: #f1f2f2;
+  --app-hover: #e3e5e5;
+  --app-border: #dfe1e1;
+  --app-text: #191919;
+  --app-text-muted: #55595a;
+  --app-ink: #191919;
+  --app-ink-hover: #2c2d2d;
+  --app-on-ink: #ffffff;
+  --app-ink-accent: #84bd00;
+  --app-accent-ink: #4c7000;
+  --app-accent-soft: #e6f2c8;
+  --app-focus: #6a9800;
+  --app-radius: 24px;
+  --app-radius-inner: 12px;
+  --app-shadow:
+    0 0 0 1px rgb(25 25 25 / 5%), 0 3px 10px -2px rgb(25 25 25 / 14%);
+  --app-shadow-raised:
+    0 0 0 1px rgb(25 25 25 / 6%), 0 24px 60px -16px rgb(25 25 25 / 35%);
+
+  /* Four neutral tones identify spaces and people instead of random hues. */
+  --tone-ink-cover: #191919;
+  --tone-ink-on-cover: #ffffff;
+  --tone-ink-tile: #191919;
+  --tone-ink-on-tile: #ffffff;
+  --tone-gray-cover: #c9cccc;
+  --tone-gray-on-cover: #191919;
+  --tone-gray-tile: #c9cccc;
+  --tone-gray-on-tile: #191919;
+  --tone-green-cover: #e6f2c8;
+  --tone-green-on-cover: #191919;
+  --tone-green-tile: #84bd00;
+  --tone-green-on-tile: #191919;
+  --tone-ash-cover: #e3e5e5;
+  --tone-ash-on-cover: #191919;
+  --tone-ash-tile: #e3e5e5;
+  --tone-ash-on-tile: #191919;
 }
 /* Explicit selectors are intentional: Mantine's PostCSS light-dark()
    transform uses a descendant selector, which cannot match :root itself. */
 :root[data-mantine-color-scheme="dark"] {
-  --app-canvas: #111310;
-  --app-surface: #191c18;
-  --app-surface-raised: #22261f;
-  --app-surface-subtle: #20241e;
-  --app-border: #33392e;
-  --app-text-muted: #aeb7a5;
-  --app-text: #f1f4ed;
-  --app-accent-ink: #b8e568;
+  --app-canvas: #141414;
+  --app-surface: #1f2020;
+  --app-surface-raised: #282929;
+  --app-surface-subtle: #2a2b2b;
+  --app-hover: #303232;
+  --app-border: #373939;
+  --app-text: #f4f5f5;
+  --app-text-muted: #b4b8b8;
+  --app-ink: #f4f5f5;
+  --app-ink-hover: #ffffff;
+  --app-on-ink: #191919;
+  --app-ink-accent: #4c7000;
+  --app-accent-ink: #b5e04f;
+  --app-accent-soft: #2f3b17;
+  --app-focus: #9dd220;
+  --app-shadow: 0 0 0 1px rgb(255 255 255 / 7%);
+  --app-shadow-raised:
+    0 0 0 1px rgb(255 255 255 / 10%), 0 24px 60px -16px rgb(0 0 0 / 80%);
+  --tone-ink-cover: #0c0c0c;
+  --tone-ink-tile: #0c0c0c;
+  --tone-gray-cover: #4a4d4d;
+  --tone-gray-on-cover: #ffffff;
+  --tone-gray-tile: #c9cccc;
+  --tone-green-cover: #3c4d17;
+  --tone-green-on-cover: #ffffff;
+  --tone-ash-cover: #333535;
+  --tone-ash-on-cover: #ffffff;
+  --tone-ash-tile: #4a4d4d;
+  --tone-ash-on-tile: #ffffff;
 }
 html,
 body,
@@ -44,7 +96,7 @@ body::after {
 .app-glass-surface,
 .app-glass-surface--thick {
   background: var(--app-surface);
-  border-color: var(--app-border);
+  border-color: transparent;
   box-shadow: var(--app-shadow);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -61,21 +113,39 @@ body::after {
   -webkit-backdrop-filter: none;
 }
 .mantine-Input-input {
-  border-radius: 10px;
+  border-radius: var(--app-radius-inner);
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
 }
 .mantine-Input-input:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in srgb, #84bd00 13%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #84bd00 22%, transparent);
 }
 .mantine-InputWrapper-label {
   font-weight: 500;
   margin-bottom: 6px;
 }
 .mantine-Button-root {
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 999px;
+  font-weight: 500;
+}
+/* Mantine trims the label to the baseline and clips it, which cuts Poppins'
+   descenders ("página", "grupo"). */
+.mantine-Button-label {
+  line-height: 1.5;
+  text-box-trim: none;
+}
+.mantine-Alert-root {
+  border-radius: var(--app-radius-inner);
+}
+.mantine-Button-root:where([data-variant="default"]) {
+  border-color: transparent;
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+}
+.mantine-ActionIcon-root {
+  border-radius: 999px;
 }
 .mantine-Modal-title,
 .mantine-Drawer-title {
@@ -83,7 +153,7 @@ body::after {
   letter-spacing: -0.025em;
 }
 .mantine-Modal-content {
-  border-radius: 18px;
+  border-radius: var(--app-radius);
 }
 .mantine-Modal-header {
   padding-bottom: 20px;
@@ -107,17 +177,30 @@ body::after {
   font-size: 13px;
 }
 .mantine-Tabs-tab[data-active] {
-  color: var(--app-accent-ink);
+  color: var(--app-text);
+}
+.mantine-Menu-dropdown,
+.mantine-Popover-dropdown {
+  border-radius: 18px;
+}
+.mantine-Menu-dropdown {
+  padding: 6px;
 }
 .mantine-Menu-item {
-  min-height: 38px;
-  border-radius: 8px;
+  min-height: 40px;
+  border-radius: var(--app-radius-inner);
+}
+.mantine-Combobox-option {
+  border-radius: 10px;
+}
+.mantine-Notification-root {
+  border-radius: 18px;
 }
 .mantine-ActionIcon-root:focus-visible,
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--app-accent-green);
-  outline-offset: 3px;
+  outline: 3px solid var(--app-focus);
+  outline-offset: 2px;
 }
 @media (max-width: 48em) {
   .mantine-Modal-body {
@@ -139,7 +222,7 @@ button:focus-visible {
     --app-surface: #fff;
     --app-surface-raised: #fff;
     --app-text: #191919;
-    --app-text-muted: #62695c;
+    --app-text-muted: #55595a;
     --app-border: #ddd;
     color-scheme: light;
   }

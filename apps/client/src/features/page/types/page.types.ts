@@ -83,6 +83,7 @@ export interface IPageInput {
   pageId: string;
   title: string;
   parentPageId: string;
+  spaceId?: string;
   icon: string;
   coverPhoto: string;
   position: string;

@@ -2,6 +2,12 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import Backend from "i18next-http-backend";
 
+// Before signing in there is no saved language yet, so the access screens
+// follow the browser. The user's own language replaces it afterwards.
+const browserLanguage = navigator.language?.startsWith("es")
+  ? "es-ES"
+  : undefined;
+
 i18n
   // load translation using http -> see /public/locales (i.e. https://github.com/i18next/react-i18next/tree/master/example/react/public/locales)
   // learn more: https://github.com/i18next/i18next-http-backend
@@ -12,6 +18,7 @@ i18n
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
+    lng: browserLanguage,
     fallbackLng: "en-US",
     debug: false,
     showSupportNotice: false,

@@ -2,7 +2,6 @@ import { useId, useState } from "react";
 import {
   ActionIcon,
   Group,
-  Indicator,
   Menu,
   Popover,
   ScrollArea,
@@ -54,7 +53,6 @@ export function NotificationPopover() {
       shadow="lg"
       opened={opened}
       onChange={setOpened}
-      withArrow
       trapFocus
       returnFocus
       closeOnEscape={!isSubMenuOpen}
@@ -64,20 +62,23 @@ export function NotificationPopover() {
           <ActionIcon
             variant="subtle"
             color="dark"
-            size="sm"
-            aria-label={t("Notifications")}
+            size={44}
+            className={classes.bell}
+            aria-label={
+              unreadCount > 0
+                ? t("Notifications, {{count}} unread", { count: unreadCount })
+                : t("Notifications")
+            }
             aria-haspopup="dialog"
             aria-expanded={opened}
             onClick={() => setOpened((o) => !o)}
           >
-            <Indicator
-              offset={5}
-              color="red"
-              withBorder
-              disabled={unreadCount === 0}
-            >
-              <IconBell size={20} />
-            </Indicator>
+            <IconBell size={22} stroke={1.8} />
+            {unreadCount > 0 && (
+              <span className={classes.count} aria-hidden="true">
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            )}
           </ActionIcon>
         </Tooltip>
       </Popover.Target>
@@ -87,8 +88,8 @@ export function NotificationPopover() {
         aria-labelledby={titleId}
         style={{ width: "min(420px, calc(100vw - 24px))" }}
       >
-        <Group justify="space-between" px="md" py="sm">
-          <Title id={titleId} order={2} fz="sm" fw={600}>
+        <Group justify="space-between" px="md" pt="md" pb="xs">
+          <Title id={titleId} order={2} fz={18} fw={600}>
             {t("Notifications")}
           </Title>
           <Group gap={4}>
@@ -104,10 +105,10 @@ export function NotificationPopover() {
                   <ActionIcon
                     variant="subtle"
                     color="dark"
-                    size="sm"
+                    size={36}
                     aria-label={t("Filter")}
                   >
-                    <IconFilter size={16} />
+                    <IconFilter size={18} />
                   </ActionIcon>
                 </Tooltip>
               </Menu.Target>
@@ -144,10 +145,10 @@ export function NotificationPopover() {
                   <ActionIcon
                     variant="subtle"
                     color="dark"
-                    size="sm"
+                    size={36}
                     aria-label={t("More options")}
                   >
-                    <IconDots size={16} />
+                    <IconDots size={18} />
                   </ActionIcon>
                 </Tooltip>
               </Menu.Target>

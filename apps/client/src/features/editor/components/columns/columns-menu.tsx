@@ -288,7 +288,7 @@ export function ColumnsMenu({ editor }: EditorMenuProps) {
                 <Button
                   key={n}
                   variant={n === columnCount ? "light" : "subtle"}
-                  color={n === columnCount ? "blue" : "dark"}
+                  color={n === columnCount ? "seguridataGreen" : "dark"}
                   justify="space-between"
                   fullWidth
                   rightSection={

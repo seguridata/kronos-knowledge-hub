@@ -40,12 +40,12 @@ function SearchAndReplaceDialog({ editor, editable = true }: PageFindDialogDialo
 
   const [replaceButton, replaceButtonToggle] = useToggle([
     { isReplaceShow: false, color: "gray" },
-    { isReplaceShow: true, color: "blue" },
+    { isReplaceShow: true, color: "seguridataGreen" },
   ]);
 
   const [caseSensitive, caseSensitiveToggle] = useToggle([
     { isCaseSensitive: false, color: "gray" },
-    { isCaseSensitive: true, color: "blue" },
+    { isCaseSensitive: true, color: "seguridataGreen" },
   ]);
 
   const searchInputEvent = (event: React.ChangeEvent<HTMLInputElement>) => {

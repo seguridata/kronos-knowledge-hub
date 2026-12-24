@@ -15,7 +15,7 @@
 }
 
 .table-dnd-drop-indicator {
-  background-color: var(--mantine-color-blue-5);
+  background-color: var(--mantine-color-seguridataGreen-5);
   z-index: 3;
 }
 
@@ -58,7 +58,7 @@
     }
 
     .column-resize-handle {
-      background-color: var(--mantine-color-blue-5);
+      background-color: var(--mantine-color-seguridataGreen-5);
       bottom: -1px;
       position: absolute;
       right: -1px;
@@ -252,12 +252,12 @@
 .tableReadonlySortChevron[data-sort="asc"],
 .tableReadonlySortChevron[data-sort="desc"] {
   background: light-dark(
-    var(--mantine-color-blue-1),
-    var(--mantine-color-blue-9)
+    var(--mantine-color-seguridataGreen-1),
+    var(--mantine-color-seguridataGreen-9)
   );
   color: light-dark(
-    var(--mantine-color-blue-7),
-    var(--mantine-color-blue-2)
+    var(--mantine-color-seguridataGreen-7),
+    var(--mantine-color-seguridataGreen-2)
   );
 }
 

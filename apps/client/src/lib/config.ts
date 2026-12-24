@@ -10,7 +10,7 @@ declare global {
 }
 
 export function getAppName(): string {
-  return "Seguridata";
+  return "Knowledge";
 }
 
 export function getAppUrl(): string {

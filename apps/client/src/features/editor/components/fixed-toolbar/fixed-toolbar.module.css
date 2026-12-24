@@ -58,7 +58,7 @@
 
 .active,
 .active:hover {
-  color: var(--mantine-color-blue-6);
+  color: var(--app-accent-ink);
   background-color: light-dark(
     var(--mantine-color-gray-1),
     var(--mantine-color-dark-5)

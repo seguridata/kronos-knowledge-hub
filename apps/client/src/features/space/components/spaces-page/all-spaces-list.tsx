@@ -35,7 +35,7 @@ import { CustomAvatar } from "@/components/ui/custom-avatar.tsx";
 import { AvatarIconType } from "@/features/attachments/types/attachment.types.ts";
 import { AutoTooltipText } from "@/components/ui/auto-tooltip-text.tsx";
 
-function WatchButton({ spaceId, watchedIds, size = 16 }: { spaceId: string; watchedIds: Set<string>; size?: number }) {
+function WatchButton({ spaceId, watchedIds, size = 18 }: { spaceId: string; watchedIds: Set<string>; size?: number }) {
   const { t } = useTranslation();
   const watchMutation = useWatchSpaceMutation();
   const unwatchMutation = useUnwatchSpaceMutation();
@@ -58,7 +58,8 @@ function WatchButton({ spaceId, watchedIds, size = 16 }: { spaceId: string; watc
     <Tooltip label={label} openDelay={250} withArrow>
       <ActionIcon
         variant="subtle"
-        color={isWatching ? "blue" : "gray"}
+        color={isWatching ? "green" : "dark"}
+        size={44}
         aria-label={label}
         aria-pressed={isWatching}
         onClick={handleToggle}
@@ -150,16 +151,14 @@ export default function AllSpacesList({
                           name={space.name}
                           avatarUrl={space.logo}
                           type={AvatarIconType.SPACE_ICON}
-                          color="initials"
-                          variant="filled"
-                          size="md"
+                          size={40}
                         />
                         <div style={{ minWidth: 0, overflow: "hidden", maxWidth: 350 }}>
-                          <AutoTooltipText fz="sm" fw={500} lineClamp={1}>
+                          <AutoTooltipText fz={15} fw={600} lineClamp={1}>
                             {space.name}
                           </AutoTooltipText>
                           {space.description && (
-                            <Text fz="xs" c="dimmed" lineClamp={2}>
+                            <Text fz={13} c="dimmed" lineClamp={2}>
                               {space.description}
                             </Text>
                           )}
@@ -173,17 +172,18 @@ export default function AllSpacesList({
                     </Text>
                   </Table.Td>
                   <Table.Td>
-                    <Group gap="xs" justify="flex-end" wrap="nowrap">
-                      <StarButton type="space" spaceId={space.id} name={space.name} size={16} />
-                      <WatchButton spaceId={space.id} watchedIds={watchedIds} size={16} />
+                    <Group gap={0} justify="flex-end" wrap="nowrap">
+                      <StarButton type="space" spaceId={space.id} name={space.name} />
+                      <WatchButton spaceId={space.id} watchedIds={watchedIds} />
                       <Menu position="bottom-end">
                         <Menu.Target>
                           <ActionIcon
                             variant="subtle"
-                            color="gray"
+                            color="dark"
+                            size={44}
                             aria-label={t("Space menu")}
                           >
-                            <IconDots size={16} />
+                            <IconDots size={18} />
                           </ActionIcon>
                         </Menu.Target>
                         <Menu.Dropdown>

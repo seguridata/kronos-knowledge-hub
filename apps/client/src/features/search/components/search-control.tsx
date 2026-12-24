@@ -4,9 +4,6 @@ import {
   ActionIcon,
   BoxProps,
   ElementProps,
-  Group,
-  rem,
-  Text,
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
@@ -26,15 +23,13 @@ export function SearchControl({ className, ...others }: SearchControlProps) {
       className={cx(classes.root, className)}
       aria-label={t("Search workspace")}
     >
-      <Group gap="xs" wrap="nowrap" w="100%">
-        <IconSearch style={{ width: rem(16), height: rem(16) }} stroke={1.5} />
-        <Text fz="sm" c="dimmed" className={classes.placeholder}>
-          {t("Search knowledge")}
-        </Text>
-        <Text fw={600} className={classes.shortcut}>
-          {platformModifierLabel === "⌘" ? "⌘K" : "Ctrl+K"}
-        </Text>
-      </Group>
+      <IconSearch size={19} stroke={1.8} aria-hidden />
+      <span className={classes.placeholder}>
+        {t("Find a page, space, or person")}
+      </span>
+      <kbd className={classes.shortcut}>
+        {platformModifierLabel === "⌘" ? "⌘ K" : "Ctrl K"}
+      </kbd>
     </UnstyledButton>
   );
 }
@@ -53,9 +48,9 @@ export function SearchMobileControl({ onSearch }: SearchMobileControlProps) {
         color="dark"
         aria-label={t("Search")}
         onClick={onSearch}
-        size="sm"
+        size={44}
       >
-        <IconSearch size={20} stroke={2} />
+        <IconSearch size={21} stroke={1.8} />
       </ActionIcon>
     </Tooltip>
   );

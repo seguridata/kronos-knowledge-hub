@@ -3,16 +3,16 @@ import {
   Alert,
   Button,
   Container,
-  Group,
   Skeleton,
   Text,
   Title,
 } from "@mantine/core";
 import { IconPlus, IconUsers } from "@tabler/icons-react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import SpaceHomeTabs from "@/features/space/components/space-home-tabs";
+import PageTabs from "@/components/common/page-tabs";
+import StarButton from "@/features/favorite/components/star-button";
 import { useGetSpaceBySlugQuery } from "@/features/space/queries/space-query";
 import { useSpaceAbility } from "@/features/space/permissions/use-space-ability";
 import {
@@ -68,57 +68,54 @@ export default function SpaceHome() {
           space && (
             <>
               <div className={classes.header}>
-                <div>
-                  <Link to="/spaces" className={classes.kicker}>
-                    {t("Spaces")} / {t("Overview")}
-                  </Link>
-                  <Group gap="md" wrap="nowrap" mt="md" align="flex-start">
-                    <CustomAvatar
-                      name={space.name}
-                      avatarUrl={space.logo}
-                      type={AvatarIconType.SPACE_ICON}
-                      color="initials"
-                      variant="filled"
-                      size={48}
-                      radius="md"
-                    />
-                    <div style={{ minWidth: 0 }}>
-                      <Title order={1} className={classes.title}>
-                        {space.name}
-                      </Title>
-                      {space.description && (
-                        <Text className={classes.description}>
-                          {space.description}
-                        </Text>
-                      )}
-                      {space.memberCount !== undefined && (
-                        <Group gap={6} mt="sm" c="dimmed">
-                          <IconUsers size={14} />
-                          <Text size="xs">
-                            {formatMemberCount(space.memberCount, t)}
-                          </Text>
-                        </Group>
-                      )}
-                    </div>
-                  </Group>
+                <div className={classes.identity}>
+                  <CustomAvatar
+                    name={space.name}
+                    avatarUrl={space.logo}
+                    type={AvatarIconType.SPACE_ICON}
+                    size={56}
+                  />
+                  <div className={classes.headerText}>
+                    <Title order={1} className={classes.title}>
+                      {space.name}
+                    </Title>
+                    {space.description && (
+                      <Text className={classes.description}>
+                        {space.description}
+                      </Text>
+                    )}
+                    {space.memberCount !== undefined && (
+                      <Text className={classes.meta}>
+                        <IconUsers size={16} aria-hidden />
+                        {formatMemberCount(space.memberCount, t)}
+                      </Text>
+                    )}
+                  </div>
                 </div>
-                {ability.can(SpaceCaslAction.Manage, SpaceCaslSubject.Page) && (
-                  <Button
-                    variant="default"
-                    leftSection={<IconPlus size={16} />}
-                    loading={creating}
-                    onClick={createPage}
-                  >
-                    {t("New page")}
-                  </Button>
-                )}
+                <div className={classes.actions}>
+                  <StarButton
+                    type="space"
+                    spaceId={space.id}
+                    name={space.name}
+                  />
+                  {ability.can(
+                    SpaceCaslAction.Manage,
+                    SpaceCaslSubject.Page,
+                  ) && (
+                    <Button
+                      size="md"
+                      leftSection={
+                        <IconPlus size={18} className={classes.plus} />
+                      }
+                      loading={creating}
+                      onClick={createPage}
+                    >
+                      {t("New page")}
+                    </Button>
+                  )}
+                </div>
               </div>
-              <section
-                className={classes.surface}
-                aria-label={t("Space pages")}
-              >
-                <SpaceHomeTabs />
-              </section>
+              <PageTabs title={t("Pages")} spaceId={space.id} />
             </>
           )
         )}

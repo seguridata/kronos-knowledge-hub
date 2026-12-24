@@ -1,0 +1,60 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 14px;
+}
+
+.heading {
+  margin: 0 auto 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.arrows {
+  display: flex;
+}
+
+.arrows :global(.mantine-ActionIcon-root)[data-disabled] {
+  background: transparent;
+  opacity: 0.35;
+}
+
+.row,
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bleeds into the page gutter so folders slide under the edge instead of
+   being cut at the column. */
+.row {
+  display: flex;
+  gap: 16px;
+  margin: -8px calc(var(--home-gutter, 0px) * -1);
+  padding: 8px var(--home-gutter, 0px) 16px;
+  overflow-x: auto;
+  scroll-padding-inline: var(--home-gutter, 0px);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 16px;
+}
+
+.grid > li {
+  max-width: none;
+}
+
+@media (max-width: 48em) {
+  .arrows {
+    display: none;
+  }
+}

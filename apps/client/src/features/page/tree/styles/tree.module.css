@@ -14,20 +14,20 @@
 
 .node {
     position: relative;
-    border-radius: 4px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     height: 100%;
     width: 100%;
     text-decoration: none;
-    color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
+    color: var(--app-text);
 
     /* Gate hover styles to mouse-capable devices. Touch browsers synthesize
        :hover on the first tap (sticky hover) and only fire click on the
        second tap, requiring a double-tap to navigate. */
     @media (hover: hover) {
         &:hover {
-            background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-5));
+            background-color: var(--app-hover);
         }
 
         &:hover .actions {
@@ -58,7 +58,7 @@
 }
 
 .actionIcon {
-    color: light-dark(var(--mantine-color-dark-3), var(--mantine-color-gray-4));
+    color: var(--app-text-muted);
 }
 
 .text {
@@ -95,7 +95,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    border-radius: 4px;
+    border-radius: 10px;
 }
 
 .node[data-dragging="true"] {
@@ -103,10 +103,7 @@
 }
 
 .node:focus-visible {
-    outline: 2px solid light-dark(
-        var(--mantine-color-blue-5),
-        var(--mantine-color-blue-4)
-    );
+    outline: 2px solid var(--app-focus);
     outline-offset: -2px;
 }
 
@@ -115,10 +112,8 @@
 }
 
 .node[data-selected="true"] {
-    background-color: light-dark(
-        var(--mantine-color-gray-3),
-        var(--mantine-color-dark-6)
-    );
+    background-color: var(--app-surface);
+    box-shadow: var(--app-shadow);
 }
 
 .node[data-selected="true"] .actions {
@@ -127,14 +122,8 @@
 }
 
 .node[data-receiving-drop="make-child"] {
-    background-color: light-dark(
-        var(--mantine-color-blue-1),
-        rgba(56, 139, 253, 0.15)
-    );
-    outline: 2px solid light-dark(
-        var(--mantine-color-blue-5),
-        var(--mantine-color-blue-7)
-    );
+    background-color: var(--app-accent-soft);
+    outline: 2px solid var(--app-focus);
     outline-offset: -1px;
 }
 
@@ -150,10 +139,7 @@
     left: var(--drop-line-indent, 0);
     right: 8px;
     height: 2px;
-    background: light-dark(
-        var(--mantine-color-blue-5),
-        var(--mantine-color-blue-4)
-    );
+    background: var(--app-focus);
     pointer-events: none;
     z-index: 1;
 }
@@ -167,10 +153,7 @@
     height: 8px;
     border: 2px solid currentColor;
     border-radius: 50%;
-    color: light-dark(
-        var(--mantine-color-blue-5),
-        var(--mantine-color-blue-4)
-    );
+    color: var(--app-focus);
     background: var(--mantine-color-body);
 }
 

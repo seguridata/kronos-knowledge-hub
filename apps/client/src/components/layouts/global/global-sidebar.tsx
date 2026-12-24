@@ -7,18 +7,16 @@ import {
 } from "@mantine/core";
 import {
   IconHome,
-  IconClock,
   IconStar,
   IconLayoutGrid,
   IconSettings,
   IconUserPlus,
   IconBook2,
-  IconArrowUpRight,
 } from "@tabler/icons-react";
 import { Link, useLocation } from "react-router-dom";
 import classes from "./global-sidebar.module.css";
 import { useTranslation } from "react-i18next";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { mobileSidebarAtom } from "@/components/layouts/global/hooks/atoms/sidebar-atom";
 import { useToggleSidebar } from "@/components/layouts/global/hooks/hooks/use-toggle-sidebar";
 import { useFavoritesQuery } from "@/features/favorite/queries/favorite-query";
@@ -27,7 +25,6 @@ import { useDisclosure } from "@mantine/hooks";
 import { WorkspaceInviteForm } from "@/features/workspace/components/members/components/workspace-invite-form";
 import { CustomAvatar } from "@/components/ui/custom-avatar";
 import { AvatarIconType } from "@/features/attachments/types/attachment.types";
-import { useAtomValue } from "jotai";
 import { workspaceAtom } from "@/features/user/atoms/current-user-atom";
 
 export default function GlobalSidebar() {
@@ -68,11 +65,20 @@ export default function GlobalSidebar() {
   return (
     <div className={classes.navbar}>
       <div className={classes.workspaceIdentity}>
-        <span className={classes.workspaceIcon}>
-          <IconBook2 size={20} stroke={1.5} />
-        </span>
+        {workspace?.logo ? (
+          <CustomAvatar
+            name={workspace.name}
+            avatarUrl={workspace.logo}
+            type={AvatarIconType.WORKSPACE_ICON}
+            size={40}
+          />
+        ) : (
+          <span className={classes.workspaceIcon}>
+            <IconBook2 size={20} stroke={1.8} />
+          </span>
+        )}
         <div className={classes.workspaceName}>
-          <strong>{workspace?.name || "Kronos"}</strong>
+          <strong>{workspace?.name || "Knowledge"}</strong>
           <small>
             {t("Knowledge workspace", { defaultValue: "Knowledge workspace" })}
           </small>
@@ -80,9 +86,6 @@ export default function GlobalSidebar() {
       </div>
       <ScrollArea w="100%" style={{ flex: 1 }}>
         <div className={classes.section}>
-          <Text component="h2" className={classes.sectionHeader}>
-            {t("Workspace")}
-          </Text>
           {mainNavItems.map((item) => (
             <Link
               key={item.label}
@@ -92,19 +95,18 @@ export default function GlobalSidebar() {
               to={item.path}
               onClick={handleNavClick}
             >
-              <item.icon className={classes.linkIcon} stroke={2} />
+              <item.icon className={classes.linkIcon} stroke={1.8} />
               <span>{t(item.label)}</span>
             </Link>
           ))}
         </div>
 
-        <Divider my="xs" />
         <div className={classes.section}>
           <Text component="h2" className={classes.sectionHeader}>
             {t("Favorite spaces")}
           </Text>
           {!isFavoritesPending && sortedFavoriteSpaces.length === 0 ? (
-            <Text size="xs" c="dimmed" pl="xs" py={4}>
+            <Text size="sm" c="dimmed" px={12} py={4}>
               {t("Favorite spaces appear here")}
             </Text>
           ) : (
@@ -122,11 +124,9 @@ export default function GlobalSidebar() {
                     type={AvatarIconType.SPACE_ICON}
                     color="initials"
                     variant="filled"
-                    size={20}
+                    size={26}
                   />
-                  <Text size="sm" fw={500} lineClamp={1}>
-                    {fav.space!.name}
-                  </Text>
+                  <span className={classes.spaceName}>{fav.space!.name}</span>
                 </Link>
               ))}
               {sortedFavoriteSpaces.length > 10 && (
@@ -135,9 +135,7 @@ export default function GlobalSidebar() {
                   to="/spaces"
                   onClick={handleNavClick}
                 >
-                  <Text size="xs" c="dimmed">
-                    {t("View all")}
-                  </Text>
+                  {t("View all")}
                 </Link>
               )}
             </>
@@ -146,21 +144,6 @@ export default function GlobalSidebar() {
       </ScrollArea>
 
       <div className={classes.bottomSection}>
-        <Link
-          to="/spaces"
-          onClick={handleNavClick}
-          className={classes.libraryNote}
-        >
-          <IconBook2 size={20} stroke={1.5} />
-          <strong>
-            {t("Knowledge, connected.", {
-              defaultValue: "Knowledge, connected.",
-            })}
-          </strong>
-          <span>
-            {t("Explore spaces")} <IconArrowUpRight size={13} />
-          </span>
-        </Link>
         <UnstyledButton className={classes.link} onClick={openInvite}>
           <IconUserPlus className={classes.linkIcon} stroke={2} />
           <span>{t("Invite People")}</span>

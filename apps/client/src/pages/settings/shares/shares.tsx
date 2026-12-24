@@ -19,7 +19,7 @@ export default function Shares() {
       </Helmet>
       <SettingsTitle title={t("Public sharing")} />
 
-      <Alert variant="light" color="blue" icon={<IconInfoCircle />}>
+      <Alert variant="light" color="seguridataGreen" icon={<IconInfoCircle />}>
         {t(
           "Publicly shared pages from spaces you are a member of will appear here",
         )}

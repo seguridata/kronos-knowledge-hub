@@ -1,6 +1,6 @@
 /* SeguriData product motion: brief feedback, no moving reading surfaces. */
 :root {
-  --app-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --app-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --app-ease-move: cubic-bezier(0.645, 0.045, 0.355, 1);
   --app-duration-micro: 120ms;
   --app-duration-ui: 180ms;
@@ -10,14 +10,14 @@
 }
 .app-glass {
   background: var(--app-surface-raised, #fff);
-  border: 1px solid var(--app-border, #e2e6dc);
-  box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+  border: 0;
+  box-shadow: var(--app-shadow-raised);
 }
 .app-pressable {
   transition: transform var(--app-duration-micro) var(--app-ease-out);
 }
 .app-pressable:active:not(:disabled):not([data-disabled]) {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 a,
 button,
@@ -31,7 +31,7 @@ button,
 }
 .app-bezel {
   padding: 0;
-  border-radius: var(--app-radius, 16px);
+  border-radius: var(--app-radius, 24px);
 }
 .app-bezel > * {
   border-radius: inherit;

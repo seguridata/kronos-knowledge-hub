@@ -1,0 +1,61 @@
+/* Always ink, in both colour schemes: it is the one dark block of the page. */
+.panel {
+  --app-text: #ffffff;
+  --app-text-muted: #c9cccc;
+  --app-hover: #2c2d2d;
+  --app-focus: #9dd220;
+  padding: 16px 10px 14px;
+  border-radius: var(--app-radius);
+  background: light-dark(#191919, #0c0c0c);
+  color: var(--app-text);
+  box-shadow: light-dark(none, var(--app-shadow));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  margin-bottom: 4px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.markAll {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+
+  @mixin hover {
+    background: var(--app-hover);
+    color: var(--app-text);
+  }
+}
+
+.loading {
+  display: grid;
+  gap: 10px;
+  padding: 4px 12px;
+  opacity: 0.25;
+}
+
+.message {
+  margin: 0;
+  padding: 8px 12px 12px;
+  color: var(--app-text-muted);
+  font-size: 14px;
+}

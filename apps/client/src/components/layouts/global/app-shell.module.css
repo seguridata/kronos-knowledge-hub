@@ -1,13 +1,14 @@
+/* Header and sidebars share the canvas: one place, with paper on top. */
 .header {
-  background: var(--app-surface);
+  background: var(--app-canvas);
   border-bottom: 1px solid var(--app-border);
 }
 .navbar {
-  background: var(--app-surface);
+  background: var(--app-canvas);
   border-right: 1px solid var(--app-border);
 }
 .aside {
-  background: var(--app-surface);
+  background: var(--app-canvas);
   border-left: 1px solid var(--app-border);
 }
 .main {

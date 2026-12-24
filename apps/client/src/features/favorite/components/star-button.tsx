@@ -28,7 +28,7 @@ function getEntityId(props: StarButtonProps): string | undefined {
 }
 
 export default function StarButton(props: StarButtonProps) {
-  const { type, name, size = 18 } = props;
+  const { type, name, size = 20 } = props;
   const { t } = useTranslation();
   const favoriteIds = useFavoriteIds(type);
   const addMutation = useAddFavoriteMutation();
@@ -88,7 +88,9 @@ export default function StarButton(props: StarButtonProps) {
     <Tooltip label={tooltipLabel} openDelay={250} withArrow>
       <ActionIcon
         variant="subtle"
-        color={isFavorited ? "yellow" : "gray"}
+        color="dark"
+        c={isFavorited ? "var(--app-accent-ink)" : "dimmed"}
+        size={44}
         aria-label={ariaLabel}
         aria-pressed={isFavorited}
         onClick={handleToggle}
@@ -97,7 +99,7 @@ export default function StarButton(props: StarButtonProps) {
         {isFavorited ? (
           <IconStarFilled size={size} />
         ) : (
-          <IconStar size={size} stroke={2} />
+          <IconStar size={size} stroke={1.8} />
         )}
       </ActionIcon>
     </Tooltip>

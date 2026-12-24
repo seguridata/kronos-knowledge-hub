@@ -1,10 +1,26 @@
 .headerInner {
   min-width: 0;
 }
+/* Equal side columns keep the search centered in the window. */
+.start,
+.accountControls {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+.accountControls {
+  justify-content: flex-end;
+}
+.search {
+  flex: 0 1 440px;
+  min-width: 0;
+}
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  min-height: 44px;
+  padding-right: 8px;
+  border-radius: 999px;
   color: var(--app-text);
   text-decoration: none;
   flex-shrink: 0;
@@ -14,74 +30,53 @@
   align-items: center;
 }
 .brandName {
-  display: flex;
-  align-items: center;
-  gap: 13px;
   font-size: 17px;
-  letter-spacing: -0.045em;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 .productName {
-  padding-left: 13px;
-  border-left: 1px solid var(--app-border);
-  font-size: 11px;
-  letter-spacing: 0.01em;
-  color: var(--app-text-muted);
   font-weight: 400;
+  color: var(--app-text-muted);
 }
 .link {
   display: flex;
   align-items: center;
-  padding: 8px 12px;
-  min-height: 36px;
-  border-radius: 8px;
-  text-decoration: none;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
   color: var(--app-text-muted);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
+  text-decoration: none;
   white-space: nowrap;
-}
-.link[data-active] {
-  color: var(--app-text);
-  background: var(--app-surface-subtle);
-}
-.accountControls {
-  min-width: 0;
-}
-.accountControls > button {
-  max-width: 170px;
-  min-height: 38px;
 }
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
     color: var(--app-text);
-    background: var(--app-surface-subtle);
+    background: var(--app-hover);
   }
 }
 @media (max-width: 62em) {
-  .productName {
+  .companyName {
     display: none;
+  }
+  .productName {
+    font-weight: 600;
+    color: var(--app-text);
   }
 }
 @media (max-width: 48em) {
-  .brandName {
-    font-size: 14px;
-  }
-  .brandIcon {
-    display: none;
-  }
-  .accountControls > button {
-    max-width: 105px;
+  .start {
+    gap: 2px;
   }
   .accountControls {
-    gap: 5px;
+    gap: 0;
   }
 }
-@media (max-width: 25em) {
-  .brandName {
-    font-size: 12px;
-  }
-  .accountControls > button {
-    max-width: 90px;
+@media (max-width: 22.5em) {
+  .brandIcon {
+    display: none;
   }
 }

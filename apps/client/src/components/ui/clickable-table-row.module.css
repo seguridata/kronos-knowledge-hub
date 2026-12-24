@@ -1,91 +1,15 @@
-/*
- * Focus styling for list-style tables (recent changes, favorites, all
- * spaces, groups, verified pages, shares).
- *
- * Per WAI-ARIA Authoring Practices and Adrian Roselli's guidance on table
- * accessibility (https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html),
- * data tables should not be made fully clickable. Only the title cell is the
- * link, and that link is what receives Tab focus.
- *
- * - `.row` adds a subtle background tint when the row contains the focused
- *   element, so keyboard users can see which row they're inspecting.
- * - `.link` adds a visible :focus-visible outline on the title link itself.
- *
- * No stretched-link pseudo here on purpose: absolutely-positioned pseudos
- * inside table cells cause column reflow on focus in Chromium.
- */
+/* Only the title of a row is a link, never the whole row, so every other
+   control keeps its own target. The row is tinted while it holds the focus. */
+.row {
+  transition: background-color 120ms ease;
+}
 
 .row:focus-within {
-  background-color: light-dark(
-    var(--mantine-color-gray-1),
-    var(--mantine-color-dark-6)
-  );
+  background-color: var(--app-hover);
 }
 
 .link:focus-visible {
-  outline: 2px solid var(--mantine-primary-color-filled);
+  outline: 3px solid var(--app-focus);
   outline-offset: 2px;
-  border-radius: var(--mantine-radius-sm);
-}
-/* Reading lists become stacked records on phones rather than tiny,
-   truncated desktop columns. Links and date metadata remain available. */
-.documentList :global(.mantine-Table-table) {
-  table-layout: fixed;
-}
-.documentList :global(.mantine-Table-td:first-child) {
-  width: 58%;
-}
-.documentList .link {
-  display: block;
-  width: 100%;
-}
-.documentList .link :global(.mantine-Text-root) {
-  font-size: 13px;
-}
-.documentList :global(.mantine-Badge-root) {
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-@media (max-width: 48em) {
-  .documentList :global(.mantine-Table-table),
-  .documentList :global(.mantine-Table-tbody) {
-    display: block;
-    width: 100%;
-  }
-  .documentList .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--app-border);
-    gap: 8px 12px;
-  }
-  .documentList .row:last-child {
-    border-bottom: 0;
-  }
-  .documentList :global(.mantine-Table-td) {
-    display: block;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-  .documentList :global(.mantine-Table-td:first-child) {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-  .documentList .link :global(.mantine-Group-root) {
-    gap: 10px;
-  }
-  .documentList .link :global(.mantine-Text-root) {
-    -webkit-line-clamp: 2;
-    line-height: 1.6;
-  }
-  .documentList :global(.mantine-Table-td:last-child) {
-    justify-self: end;
-    align-self: center;
-  }
-  .documentList :global(.mantine-Table-td:last-child .mantine-Text-root) {
-    font-size: 10px;
-  }
+  border-radius: 8px;
 }

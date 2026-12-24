@@ -198,7 +198,7 @@ function CommentListWithTabs() {
           <Tabs.Tab
             value="open"
             leftSection={
-              <Badge size="sm" variant="light" color="blue">
+              <Badge size="sm" variant="light" color="seguridataGreen">
                 {activeComments.length}
               </Badge>
             }

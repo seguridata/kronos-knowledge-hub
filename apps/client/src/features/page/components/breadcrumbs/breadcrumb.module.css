@@ -3,22 +3,22 @@
   align-items: center;
   min-width: 0;
   flex-wrap: nowrap;
-  font-family: Poppins, var(--mantine-font-family);
+  font-family: var(--mantine-font-family);
 
   a {
-    color: var(--app-text-muted, light-dark(#61615c, #b7b7b0));
+    color: var(--app-text-muted);
     line-height: 1.6;
     border-radius: 3px;
 
-    @mixin hover { color: light-dark(#191919, #fff); }
+    @mixin hover { color: var(--app-text); }
 
     &[aria-current="page"] {
-      color: light-dark(#191919, #f3f3ef);
+      color: var(--app-text);
       font-weight: 500;
     }
 
     &:focus-visible {
-      outline: 2px solid light-dark(#537900, #84bd00);
+      outline: 3px solid var(--app-focus);
       outline-offset: -2px;
     }
   }
@@ -30,7 +30,7 @@
 
   :global(.mantine-Breadcrumbs-separator) {
     flex-shrink: 0;
-    color: var(--app-text-muted, light-dark(#61615c, #b7b7b0));
+    color: var(--app-text-muted);
   }
 }
 

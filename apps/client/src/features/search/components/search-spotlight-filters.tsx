@@ -116,7 +116,7 @@ export function SearchSpotlightFilters({
             onChange={(event) => onAskClick()}
             label={t("AI Answers")}
             size="sm"
-            color="blue"
+            color="seguridataGreen"
             labelPosition="left"
             styles={{
               root: { display: "flex", alignItems: "center" },
