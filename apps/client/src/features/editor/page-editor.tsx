@@ -309,8 +309,6 @@ export default function PageEditor({
       onCreate({ editor }) {
         if (editor) {
           // @ts-ignore
-          setEditor(editor);
-          // @ts-ignore
           editor.storage.pageId = pageId;
           handleScrollTo(editor);
           editorRef.current = editor;
@@ -325,6 +323,14 @@ export default function PageEditor({
     },
     [pageId, editable, extensions],
   );
+
+  // Publish the editor once it is committed. Doing it from onCreate also runs
+  // for renders React discards, and each update restarts the pending render, so
+  // a page opened directly (inside the route's Suspense) never appears.
+  useEffect(() => {
+    // @ts-ignore
+    if (editor) setEditor(editor);
+  }, [editor, setEditor]);
 
   const editorIsEditable = useEditorState({
     editor,
